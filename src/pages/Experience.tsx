@@ -10,7 +10,6 @@ export default function Experience() {
     <section className="page-shell experience-shell">
       <header className="experience-page-header">
         <h1 className="page-title">Experience</h1>
-        <p className="page-note">{entries.length} roles</p>
         <p className="page-note">
           I&apos;ve had the chance to work, research, and build with many talented people across different industries, companies, and teams.
         </p>

@@ -511,12 +511,13 @@ img {
 .about-short {
   max-width: 570px;
   color: var(--muted-strong);
-  font-size: clamp(13.5px, 1.05vw, 14.5px);
-  line-height: 1.48;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.55;
+  text-wrap: balance;
 }
 
 .about-short p {
-  margin: 0 0 8px;
+  margin: 0 0 0.625em;
 }
 
 .about-short p:last-child {
@@ -578,10 +579,10 @@ img {
 .hike-camera {
   position: absolute;
   z-index: 1;
-  left: -13px;
-  bottom: -10px;
+  left: 6px;
+  bottom: 6px;
   display: block;
-  width: clamp(74px, 7.6vw, 94px);
+  width: clamp(60px, 24%, 80px);
   padding: 0;
   border: 0;
   border-radius: var(--radius-sm);
@@ -1012,10 +1013,6 @@ img {
   border-bottom: 1px solid var(--line);
 }
 
-.experience-page-header h1 + .page-note {
-  color: var(--muted);
-}
-
 .experience-list {
   --year-width: clamp(39px, 7vw, 76px);
   --marker-column: 14px;
@@ -1433,11 +1430,6 @@ img {
 
   .about-rule {
     margin: 12px 0 11px;
-  }
-
-  .about-short {
-    font-size: 13.5px;
-    line-height: 1.46;
   }
 
   .about-actions {
