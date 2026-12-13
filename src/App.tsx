@@ -7,6 +7,7 @@ import Projects from './pages/Projects'
 import Media from './pages/Films'
 import Experience from './pages/Experience'
 import Now from './pages/Now'
+import ArchivedNow from '../archive/now/2026-04-10/Now'
 import Tabla from './pages/Tabla'
 
 function Page({ children }: { children: React.ReactNode }) {
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="/projects" element={<Page><Projects /></Page>} />
         <Route path="/media" element={<Page><Media /></Page>} />
         <Route path="/now" element={<Page><Now /></Page>} />
+        <Route path="/now/archive/2026-04-10" element={<Page><ArchivedNow /></Page>} />
         <Route path="/tabla" element={<Page><Tabla /></Page>} />
         <Route path="/films" element={<Navigate to="/media" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />

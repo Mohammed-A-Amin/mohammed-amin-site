@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
+import './now.css'
 
-export default function Now() {
+export default function ArchivedNow() {
   return (
     <section className="now-shell">
-      <p className="page-kicker">Now</p>
+      <p className="page-kicker">Now Archive</p>
       <h1 className="now-title">What I'm doing now</h1>
       <p className="now-updated">Updated April 10, 2026</p>
       <figure className="now-photo">
