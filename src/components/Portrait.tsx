@@ -2,39 +2,29 @@ import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 
 const WIDTH = 400
-const HEIGHT = 448
 const CELL_SIZE = 8
 const COLUMNS = Math.ceil(WIDTH / CELL_SIZE)
 const REVEAL_DURATION = 880
 const FEATHER = 0.14
 const STAR_WINDOW = 0.085
 const SESSION_KEY = 'homepage-portrait-color'
-const CENTER = { x: WIDTH / 2, y: HEIGHT * 0.44 }
+const CENTER = { x: 0.5, y: 0.44 }
 
 type Point = { x: number; y: number }
 type Reveal = 'monochrome' | Point | 'color'
 
-const tiles = Array.from({ length: COLUMNS * Math.ceil(HEIGHT / CELL_SIZE) }, (_, index) => {
-  const x = index % COLUMNS * CELL_SIZE
-  const y = Math.floor(index / COLUMNS) * CELL_SIZE
-  const scatter = Math.sin((index + 1) * 91.37) * 7156.81
+function timeTiles(origin: Point, height: number) {
+  const originX = origin.x * WIDTH
+  const originY = origin.y * height
+  const farthest = Math.hypot(Math.max(originX, WIDTH - originX), Math.max(originY, height - originY))
 
-  return {
-    x,
-    y,
-    variation: scatter - Math.floor(scatter),
-    sparkle: index * 97 % 191 < 5
-  }
-})
-
-function timeTiles(origin: Point) {
-  const farthest = Math.hypot(Math.max(origin.x, WIDTH - origin.x), Math.max(origin.y, HEIGHT - origin.y))
-
-  return tiles.map((tile) => {
-    const x = tile.x + CELL_SIZE / 2
-    const y = tile.y + CELL_SIZE / 2
-    const distance = Math.hypot(x - origin.x, y - origin.y) / farthest
-    return { ...tile, revealAt: 0.75 * distance + 0.11 * tile.variation }
+  return Array.from({ length: COLUMNS * Math.ceil(height / CELL_SIZE) }, (_, index) => {
+    const x = index % COLUMNS * CELL_SIZE
+    const y = Math.floor(index / COLUMNS) * CELL_SIZE
+    const distance = Math.hypot(x + CELL_SIZE / 2 - originX, y + CELL_SIZE / 2 - originY) / farthest
+    const scatter = Math.sin((index + 1) * 91.37) * 7156.81
+    const revealAt = 0.75 * distance + 0.11 * (scatter - Math.floor(scatter))
+    return { x, y, revealAt, sparkle: index * 97 % 191 < 5 }
   })
 }
 
@@ -45,7 +35,8 @@ function drawReveal(
   stars: ReturnType<typeof timeTiles>,
   progress: number
 ) {
-  context.clearRect(0, 0, WIDTH, HEIGHT)
+  const frameHeight = context.canvas.height
+  context.clearRect(0, 0, WIDTH, frameHeight)
   context.save()
 
   // Paint an opacity mask, then draw the cropped color image into it.
@@ -58,12 +49,12 @@ function drawReveal(
     context.fillRect(tile.x, tile.y, CELL_SIZE, CELL_SIZE)
   }
 
-  const scale = Math.max(WIDTH / image.naturalWidth, HEIGHT / image.naturalHeight)
+  const scale = Math.max(WIDTH / image.naturalWidth, frameHeight / image.naturalHeight)
   const width = image.naturalWidth * scale
   const height = image.naturalHeight * scale
   context.globalAlpha = 1
   context.globalCompositeOperation = 'source-in'
-  context.drawImage(image, (WIDTH - width) / 2, (HEIGHT - height) * 0.56, width, height)
+  context.drawImage(image, (WIDTH - width) / 2, (frameHeight - height) * 0.56, width, height)
   context.globalCompositeOperation = 'source-over'
 
   context.fillStyle = '#e8efff'
@@ -122,15 +113,23 @@ export default function Portrait() {
       return
     }
 
-    const timedTiles = timeTiles(reveal)
-    const stars = timedTiles.filter((tile) => tile.sparkle)
+    let timedTiles: ReturnType<typeof timeTiles> = []
+    let stars: typeof timedTiles = []
     const startedAt = performance.now()
 
     const animate = (now: number) => {
       const elapsed = Math.max(0, (now - startedAt) / REVEAL_DURATION)
-      if (elapsed >= 1) {
+      const bounds = image.getBoundingClientRect()
+      if (elapsed >= 1 || !bounds.width || !bounds.height) {
         setReveal('color')
         return
+      }
+
+      const frameHeight = Math.max(1, Math.round(WIDTH * bounds.height / bounds.width))
+      if (context.canvas.height !== frameHeight || !timedTiles.length) {
+        context.canvas.height = frameHeight
+        timedTiles = timeTiles(reveal, frameHeight)
+        stars = timedTiles.filter((tile) => tile.sparkle)
       }
 
       const progress = 1 - Math.pow(1 - elapsed, 1.35)
@@ -153,14 +152,14 @@ export default function Portrait() {
 
         const bounds = event.currentTarget.getBoundingClientRect()
         revealFrom({
-          x: (event.clientX - bounds.left) / bounds.width * WIDTH,
-          y: (event.clientY - bounds.top) / bounds.height * HEIGHT
+          x: (event.clientX - bounds.left) / bounds.width,
+          y: (event.clientY - bounds.top) / bounds.height
         })
       }}
       onClick={() => revealFrom()}
     >
       <img ref={imageRef} src="/media/headsh.jpg" alt="Mohammed" onLoad={() => setImageReady(true)} />
-      <canvas ref={canvasRef} className="portrait-reveal" width={WIDTH} height={HEIGHT} aria-hidden />
+      <canvas ref={canvasRef} className="portrait-reveal" width={WIDTH} aria-hidden />
     </button>
   )
 }
