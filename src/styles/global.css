@@ -453,7 +453,6 @@ img {
 
 .about-content {
   min-width: 0;
-  max-width: 620px;
 }
 
 .decrypt-text {
@@ -509,11 +508,9 @@ img {
 }
 
 .about-short {
-  max-width: 570px;
   color: var(--muted-strong);
   font-size: clamp(1rem, 1.5vw, 1.125rem);
   line-height: 1.55;
-  text-wrap: balance;
 }
 
 .about-short p {
