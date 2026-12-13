@@ -1,129 +1,166 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { Sparkles } from 'lucide-react'
 
 const WIDTH = 400
 const HEIGHT = 448
-const CELL_SIZE = 12
+const CELL_SIZE = 8
 const COLUMNS = Math.ceil(WIDTH / CELL_SIZE)
-const REVEAL_DURATION = 820
-const STAR_WINDOW = 0.075
+const REVEAL_DURATION = 880
+const FEATHER = 0.14
+const STAR_WINDOW = 0.085
+const SESSION_KEY = 'homepage-portrait-color'
+const CENTER = { x: WIDTH / 2, y: HEIGHT * 0.44 }
+
+type Point = { x: number; y: number }
+type Reveal = 'monochrome' | Point | 'color'
 
 const tiles = Array.from({ length: COLUMNS * Math.ceil(HEIGHT / CELL_SIZE) }, (_, index) => {
   const x = index % COLUMNS * CELL_SIZE
   const y = Math.floor(index / COLUMNS) * CELL_SIZE
   const scatter = Math.sin((index + 1) * 91.37) * 7156.81
-  const variation = scatter - Math.floor(scatter)
 
-  // Keep each tile's timing fixed so the same pattern can rewind smoothly.
   return {
     x,
     y,
-    revealAt: 0.42 * x / WIDTH + 0.30 * (1 - y / HEIGHT) + 0.28 * variation,
-    sparkle: index * 97 % 137 < 5
+    variation: scatter - Math.floor(scatter),
+    sparkle: index * 97 % 191 < 5
   }
 })
 
-const sparkles = tiles.filter((tile) => tile.sparkle)
+function timeTiles(origin: Point) {
+  const farthest = Math.hypot(Math.max(origin.x, WIDTH - origin.x), Math.max(origin.y, HEIGHT - origin.y))
 
-function drawReveal(context: CanvasRenderingContext2D, image: HTMLImageElement, progress: number) {
+  return tiles.map((tile) => {
+    const x = tile.x + CELL_SIZE / 2
+    const y = tile.y + CELL_SIZE / 2
+    const distance = Math.hypot(x - origin.x, y - origin.y) / farthest
+    return { ...tile, revealAt: 0.75 * distance + 0.11 * tile.variation }
+  })
+}
+
+function drawReveal(
+  context: CanvasRenderingContext2D,
+  image: HTMLImageElement,
+  timedTiles: ReturnType<typeof timeTiles>,
+  stars: ReturnType<typeof timeTiles>,
+  progress: number
+) {
   context.clearRect(0, 0, WIDTH, HEIGHT)
-  if (progress === 0) return
-
   context.save()
-  context.beginPath()
-  for (const tile of tiles) {
-    if (progress >= tile.revealAt) context.rect(tile.x, tile.y, CELL_SIZE, CELL_SIZE)
+
+  // Paint an opacity mask, then draw the cropped color image into it.
+  context.fillStyle = '#fff'
+  for (const tile of timedTiles) {
+    const alpha = Math.min(1, (progress - tile.revealAt) / FEATHER)
+    if (alpha <= 0) continue
+
+    context.globalAlpha = alpha
+    context.fillRect(tile.x, tile.y, CELL_SIZE, CELL_SIZE)
   }
-  context.clip()
 
   const scale = Math.max(WIDTH / image.naturalWidth, HEIGHT / image.naturalHeight)
   const width = image.naturalWidth * scale
   const height = image.naturalHeight * scale
+  context.globalAlpha = 1
+  context.globalCompositeOperation = 'source-in'
   context.drawImage(image, (WIDTH - width) / 2, (HEIGHT - height) * 0.56, width, height)
-  context.restore()
+  context.globalCompositeOperation = 'source-over'
 
-  if (progress === 1) return
-
-  for (const star of sparkles) {
-    const brightness = 1 - Math.abs(progress - star.revealAt) / STAR_WINDOW
+  context.fillStyle = '#e8efff'
+  for (const star of stars) {
+    const brightness = 1 - Math.abs(progress - star.revealAt - 0.045) / STAR_WINDOW
     if (brightness <= 0) continue
 
     const x = star.x + CELL_SIZE / 2
     const y = star.y + CELL_SIZE / 2
-    context.fillStyle = `rgba(246, 250, 255, ${brightness * 0.85})`
-    context.fillRect(x - 4, y, 9, 1)
-    context.fillRect(x, y - 4, 1, 9)
+    context.globalAlpha = brightness * 0.16
+    context.beginPath()
+    context.arc(x, y, 4, 0, Math.PI * 2)
+    context.fill()
+    context.globalAlpha = brightness * 0.9
+    context.beginPath()
+    context.arc(x, y, 1.35, 0, Math.PI * 2)
+    context.fill()
+  }
+
+  context.restore()
+}
+
+function initialReveal(): Reveal {
+  try {
+    return window.sessionStorage.getItem(SESSION_KEY) === 'true' ? 'color' : 'monochrome'
+  } catch {
+    return 'monochrome'
   }
 }
 
 export default function Portrait() {
   const imageRef = useRef<HTMLImageElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const progressRef = useRef(0)
   const reducedMotion = useReducedMotion()
   const [imageReady, setImageReady] = useState(false)
-  const [hovered, setHovered] = useState(false)
-  const [pinned, setPinned] = useState(false)
-  const [showColor, setShowColor] = useState(false)
-  const wantsColor = hovered || pinned
+  const [reveal, setReveal] = useState(initialReveal)
+
+  function revealFrom(origin: Point = CENTER) {
+    if (reveal !== 'monochrome') return
+
+    setReveal(origin)
+    try {
+      window.sessionStorage.setItem(SESSION_KEY, 'true')
+    } catch {
+      // The portrait still stays in color on this visit when storage is unavailable.
+    }
+  }
 
   useEffect(() => {
     const image = imageRef.current
-    if (!imageReady || !image?.naturalWidth) return
+    if (!imageReady || !image?.naturalWidth || typeof reveal !== 'object') return
 
     const context = canvasRef.current?.getContext('2d')
-    const target = wantsColor ? 1 : 0
-    const start = progressRef.current
-
     if (reducedMotion || !context) {
-      context?.clearRect(0, 0, WIDTH, HEIGHT)
-      progressRef.current = target
-      setShowColor(wantsColor)
+      setReveal('color')
       return
     }
 
-    if (start === target) return
-
-    drawReveal(context, image, start)
-    setShowColor(false)
-
+    const timedTiles = timeTiles(reveal)
+    const stars = timedTiles.filter((tile) => tile.sparkle)
     const startedAt = performance.now()
-    const duration = REVEAL_DURATION * Math.abs(target - start)
 
     const animate = (now: number) => {
-      const elapsed = Math.max(0, Math.min(1, (now - startedAt) / duration))
-      progressRef.current = start + (target - start) * elapsed
-      drawReveal(context, image, progressRef.current)
-
-      if (elapsed < 1) {
-        frame = window.requestAnimationFrame(animate)
-      } else {
-        setShowColor(wantsColor)
+      const elapsed = Math.max(0, (now - startedAt) / REVEAL_DURATION)
+      if (elapsed >= 1) {
+        setReveal('color')
+        return
       }
+
+      const progress = 1 - Math.pow(1 - elapsed, 1.35)
+      drawReveal(context, image, timedTiles, stars, progress)
+      frame = window.requestAnimationFrame(animate)
     }
 
     let frame = window.requestAnimationFrame(animate)
     return () => window.cancelAnimationFrame(frame)
-  }, [imageReady, reducedMotion, wantsColor])
+  }, [imageReady, reducedMotion, reveal])
 
   return (
     <button
       type="button"
-      className={showColor ? 'portrait is-color' : 'portrait'}
-      aria-label="Keep Mohammed’s portrait in color"
-      aria-pressed={pinned}
+      className={reveal === 'color' ? 'portrait is-color' : 'portrait'}
+      aria-label="Reveal Mohammed’s portrait in color"
+      aria-disabled={reveal !== 'monochrome'}
       onPointerEnter={(event) => {
-        if (event.pointerType === 'mouse') setHovered(true)
+        if (event.pointerType !== 'mouse' || reveal !== 'monochrome') return
+
+        const bounds = event.currentTarget.getBoundingClientRect()
+        revealFrom({
+          x: (event.clientX - bounds.left) / bounds.width * WIDTH,
+          y: (event.clientY - bounds.top) / bounds.height * HEIGHT
+        })
       }}
-      onPointerLeave={() => setHovered(false)}
-      onClick={() => setPinned((isPinned) => !isPinned)}
+      onClick={() => revealFrom()}
     >
       <img ref={imageRef} src="/media/headsh.jpg" alt="Mohammed" onLoad={() => setImageReady(true)} />
       <canvas ref={canvasRef} className="portrait-reveal" width={WIDTH} height={HEIGHT} aria-hidden />
-      <span className="portrait-toggle" aria-hidden>
-        <Sparkles size={14} />
-      </span>
     </button>
   )
 }
