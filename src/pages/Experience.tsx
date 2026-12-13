@@ -1,4 +1,3 @@
-import { ExternalLink } from 'lucide-react'
 import experience from '../data/experience'
 
 const entries = experience.map((item) => ({
@@ -10,18 +9,8 @@ export default function Experience() {
   return (
     <section className="page-shell experience-shell">
       <header className="experience-page-header">
-        <div>
-          <h1 className="page-title">Experience</h1>
-          <p className="page-note">{entries.length} roles</p>
-        </div>
-        <a
-          className="button secondary"
-          href="https://www.linkedin.com/in/mohammed-a-amin/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          LinkedIn <ExternalLink size={14} aria-hidden />
-        </a>
+        <h1 className="page-title">Experience</h1>
+        <p className="page-note">{entries.length} roles</p>
         <p className="page-note">
           I&apos;ve had the chance to work, research, and build with many talented people across different industries, companies, and teams.
         </p>

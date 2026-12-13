@@ -7,7 +7,7 @@ export default function Now() {
       <h1 className="now-title">What I'm doing now</h1>
       <p className="page-intro">
         <Link className="inline-link" to="archive/2026-04-10">
-          Archived update from April 10, 2026
+          April 10, 2026
         </Link>
       </p>
     </section>
