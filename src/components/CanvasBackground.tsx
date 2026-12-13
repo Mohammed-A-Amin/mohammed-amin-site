@@ -13,16 +13,6 @@ type Star = {
   speed: number
 }
 
-type ShootingStar = {
-  x: number
-  y: number
-  vx: number
-  vy: number
-  life: number
-  maxLife: number
-  length: number
-}
-
 type Constellation = {
   name: string
   points: Array<[number, number]>
@@ -251,16 +241,6 @@ const createStars = () => {
   }))
 }
 
-const createShootingStar = (): ShootingStar => ({
-  x: randomBetween(-90, window.innerWidth * 0.72),
-  y: randomBetween(18, window.innerHeight * 0.56),
-  vx: randomBetween(2.4, 4.1),
-  vy: randomBetween(0.95, 1.9),
-  life: 0,
-  maxLife: randomBetween(132, 178),
-  length: randomBetween(170, 260)
-})
-
 const createConstellation = (constellation: Constellation): ActiveConstellation => {
   const width = window.innerWidth
   const height = window.innerHeight
@@ -283,40 +263,6 @@ const drawStar = (context: CanvasRenderingContext2D, star: Star, theme: 'light' 
   context.arc(star.x, star.y, star.size, 0, Math.PI * 2)
   context.fillStyle = theme === 'dark' ? `rgba(255, 255, 255, ${alpha})` : `rgba(0, 0, 0, ${alpha})`
   context.fill()
-}
-
-const drawShootingStar = (
-  context: CanvasRenderingContext2D,
-  star: ShootingStar,
-  theme: 'light' | 'dark'
-) => {
-  const progress = star.life / star.maxLife
-  const age = Math.sin(Math.PI * Math.min(progress, 1))
-  const alpha = age * (theme === 'dark' ? 0.9 : 0.42)
-  const magnitude = Math.hypot(star.vx, star.vy)
-  const tailX = star.x - (star.vx / magnitude) * star.length * age
-  const tailY = star.y - (star.vy / magnitude) * star.length * age
-  const gradient = context.createLinearGradient(star.x, star.y, tailX, tailY)
-  const head = theme === 'dark' ? '255, 255, 255' : '0, 0, 0'
-
-  gradient.addColorStop(0, `rgba(${head}, ${alpha})`)
-  gradient.addColorStop(0.18, `rgba(${head}, ${alpha * 0.55})`)
-  gradient.addColorStop(1, `rgba(${head}, 0)`)
-
-  context.save()
-  context.lineCap = 'round'
-  context.lineWidth = 1.65
-  context.strokeStyle = gradient
-  context.beginPath()
-  context.moveTo(star.x, star.y)
-  context.lineTo(tailX, tailY)
-  context.stroke()
-
-  context.beginPath()
-  context.arc(star.x, star.y, 1.6, 0, Math.PI * 2)
-  context.fillStyle = `rgba(${head}, ${Math.min(alpha + 0.18, 0.95)})`
-  context.fill()
-  context.restore()
 }
 
 const drawConstellation = (
@@ -392,7 +338,6 @@ export default function CanvasBackground({ theme }: CanvasBackgroundProps) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let stars: Star[] = []
-    let shootingStars: ShootingStar[] = []
     let activeConstellation: ActiveConstellation | null = null
     let constellationIndex = 0
     let lastConstellationAt = performance.now() - CONSTELLATION_INTERVAL + 2500
@@ -406,7 +351,6 @@ export default function CanvasBackground({ theme }: CanvasBackgroundProps) {
       drawBackground(backgroundContext, theme)
       drawMilkyWay(milkyWayContext, theme)
       stars = createStars()
-      shootingStars = prefersReducedMotion ? [] : [createShootingStar()]
     }
 
     const animate = () => {
@@ -429,23 +373,6 @@ export default function CanvasBackground({ theme }: CanvasBackgroundProps) {
             activeConstellation = null
           }
         }
-
-        if (frame % 520 === 0 && shootingStars.length < 1) {
-          shootingStars.push(createShootingStar())
-        }
-
-        shootingStars = shootingStars.filter((star) => {
-          star.life += 1
-          star.x += star.vx
-          star.y += star.vy
-          drawShootingStar(starsContext, star, theme)
-
-          return (
-            star.life < star.maxLife &&
-            star.x < window.innerWidth + star.length &&
-            star.y < window.innerHeight + star.length
-          )
-        })
       }
 
       animationFrame = window.requestAnimationFrame(animate)
