@@ -9,7 +9,7 @@ export type ExperienceItem = {
 
 const experience: ExperienceItem[] = [
   {
-    period: 'Summer 2026',
+    period: 'May 2026 - August 2026',
     title: 'Member of Technical Staff Intern',
     organization: 'OpenAI',
     tags: [],
