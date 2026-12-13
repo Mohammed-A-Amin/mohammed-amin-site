@@ -23,13 +23,6 @@ export default function Experience() {
                   <p>{item.organization}</p>
                 </div>
               </div>
-              {item.bullets && item.bullets.length > 0 && (
-                <ul className="experience-bullets">
-                  {item.bullets.map((bullet) => (
-                    <li key={`${item.title}-${bullet}`}>{bullet}</li>
-                  ))}
-                </ul>
-              )}
               {item.tags && item.tags.length > 0 && (
                 <div className="tags">
                   {item.tags.map((tag) => (

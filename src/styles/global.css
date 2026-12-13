@@ -1037,20 +1037,6 @@ img {
   object-fit: cover;
 }
 
-.experience-bullets {
-  display: grid;
-  gap: 7px;
-  margin: 16px 0 0;
-  padding-left: 18px;
-  color: var(--muted-strong);
-  font-size: 13.5px;
-  line-height: 1.56;
-}
-
-.experience-bullets li {
-  margin: 0;
-}
-
 .artwork-section {
   margin-top: 34px;
 }
@@ -1471,10 +1457,6 @@ img {
   .org-logo {
     width: 32px;
     height: 32px;
-  }
-
-  .experience-bullets {
-    font-size: 13px;
   }
 
   .artwork-slide img {
