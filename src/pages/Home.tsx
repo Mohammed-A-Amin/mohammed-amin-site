@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Portrait from '../components/Portrait'
 
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@$%#&*<>/[]{}'
 
@@ -80,7 +81,7 @@ const funPhotos = [
 ]
 
 export default function Home() {
-  const [isPortraitRevealed, setIsPortraitRevealed] = useState(() => (
+  const [isCarouselRevealed, setIsCarouselRevealed] = useState(() => (
     typeof window !== 'undefined' && window.sessionStorage.getItem('portrait-color-revealed') === 'true'
   ))
   const heading = "Hi, I'm Mohammed."
@@ -89,12 +90,12 @@ export default function Home() {
   const thirdParagraph = 'Outside of work, I like creating short films, playing tabla, video games, weightlifting, and hiking (check out the latest hikes below!)'
 
   useEffect(() => {
-    if (isPortraitRevealed) return
+    if (isCarouselRevealed) return
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (prefersReducedMotion) {
       window.sessionStorage.setItem('portrait-color-revealed', 'true')
-      setIsPortraitRevealed(true)
+      setIsCarouselRevealed(true)
       return
     }
 
@@ -103,16 +104,13 @@ export default function Home() {
     }, 8200)
 
     return () => window.clearTimeout(timerId)
-  }, [isPortraitRevealed])
+  }, [isCarouselRevealed])
 
   return (
     <section id="home" className="home-shell scroll-section">
       <div className="home-intro">
         <div className="about-layout">
-          <div className={`portrait ${isPortraitRevealed ? 'is-revealed' : 'is-revealing'}`}>
-            <img className="portrait-base" src="/media/headsh.jpg" alt="Mohammed" />
-            <img className="portrait-color" src="/media/headsh.jpg" alt="" aria-hidden />
-          </div>
+          <Portrait />
           <div className="about-content">
             <h1 className="about-title">
               {heading}
@@ -130,7 +128,7 @@ export default function Home() {
               </p>
             </div>
             <div
-              className={`about-carousel-wrap ${isPortraitRevealed ? 'is-revealed' : 'is-revealing'}`}
+              className={`about-carousel-wrap ${isCarouselRevealed ? 'is-revealed' : 'is-revealing'}`}
               aria-label="Personal photo carousel"
             >
               <div className="about-carousel-track">
