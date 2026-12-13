@@ -479,8 +479,7 @@ img {
 }
 
 .hero-kicker,
-.eyebrow,
-.experience-date {
+.eyebrow {
   margin: 0;
   color: var(--accent);
   font-size: 12px;
@@ -493,8 +492,7 @@ img {
 .about-title,
 .section-title,
 .artwork-title,
-.card h3,
-.experience-heading h3 {
+.card h3 {
   font-family: var(--font-display);
   font-weight: 500;
   letter-spacing: -0.035em;
@@ -965,76 +963,108 @@ img {
   filter: saturate(1.02);
 }
 
-.experience-section-title {
-  margin-bottom: 18px;
-}
-
-.experience-list {
-  border-top: 1px solid var(--line);
-}
-
-.page-header + .experience-list {
-  border-top: 0;
-}
-
 .experience-page-header {
-  max-width: 560px;
-  margin-bottom: 20px;
-  padding-bottom: 18px;
-}
-
-.experience-entry {
-  display: grid;
-  grid-template-columns: minmax(150px, 0.32fr) minmax(0, 1fr);
-  gap: clamp(22px, 5vw, 58px);
-  padding: 28px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: clamp(22px, 3.6vw, 34px);
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--line);
 }
 
-.experience-entry:last-child {
-  border-bottom: 0;
+.experience-page-header .page-note {
+  margin-top: 8px;
+  color: var(--muted);
 }
 
-.experience-date {
-  padding-top: 5px;
+.experience-page-header .button {
+  flex-shrink: 0;
+  width: auto;
 }
 
-.experience-date span {
-  display: inline-block;
-  max-width: 150px;
-}
-
-.experience-main {
-  min-width: 0;
-}
-
-.experience-heading {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-}
-
-.experience-heading h3 {
+.experience-list {
+  --year-width: clamp(39px, 7vw, 76px);
+  --marker-column: 14px;
+  --marker-center: 12px;
+  --timeline-gap: clamp(7px, 1.5vw, 20px);
   margin: 0;
-  font-size: clamp(18px, 1.9vw, 22px);
-  line-height: 1.14;
+  padding: 0;
+  list-style: none;
 }
 
-.experience-heading p {
-  margin: 4px 0 0;
-  color: var(--muted-strong);
+.experience-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--year-width) var(--marker-column) minmax(0, 1fr) max-content;
+  align-items: start;
+  column-gap: var(--timeline-gap);
+  padding-bottom: clamp(20px, 2.3vw, 28px);
+}
+
+.experience-entry:not(:last-child)::before {
+  position: absolute;
+  top: var(--marker-center);
+  bottom: calc(-1 * var(--marker-center));
+  left: calc(var(--year-width) + var(--timeline-gap) + var(--marker-column) / 2 - 0.5px);
+  width: 1px;
+  background: var(--line-strong);
+  content: "";
+}
+
+.experience-year {
+  color: var(--text);
   font-size: 14px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.org-logo {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
-  background: var(--surface-soft);
-  object-fit: cover;
+.experience-marker {
+  position: relative;
+  justify-self: center;
+  width: 10px;
+  height: 10px;
+  margin-top: calc(var(--marker-center) - 5px);
+  border: 2px solid var(--muted);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.experience-marker[data-current="true"] {
+  border-color: var(--text);
+  background: var(--text);
+}
+
+.experience-role h2 {
+  margin: 0;
+  font-size: clamp(16px, 1.8vw, 21px);
+  font-weight: 600;
+  line-height: 1.22;
+}
+
+.experience-role p,
+.experience-period {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: clamp(13px, 1.4vw, 15px);
+  line-height: 1.45;
+}
+
+.experience-period {
+  margin-top: 2px;
+  text-align: right;
+}
+
+@media (max-width: 620px) {
+  .experience-entry {
+    grid-template-columns: var(--year-width) var(--marker-column) minmax(0, 1fr);
+  }
+
+  .experience-period {
+    grid-column: 3;
+    margin-top: 3px;
+    text-align: left;
+  }
 }
 
 .artwork-section {
@@ -1315,16 +1345,6 @@ img {
   .grid-item.six {
     grid-column: span 12;
   }
-
-  .experience-entry {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 24px 0;
-  }
-
-  .experience-date {
-    padding-top: 0;
-  }
 }
 
 @media (max-width: 560px) {
@@ -1448,15 +1468,6 @@ img {
 
   .card-body {
     padding: 16px;
-  }
-
-  .experience-heading {
-    grid-template-columns: 32px minmax(0, 1fr);
-  }
-
-  .org-logo {
-    width: 32px;
-    height: 32px;
   }
 
   .artwork-slide img {
