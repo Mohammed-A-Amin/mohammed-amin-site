@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import HikePhotos from '../components/HikePhotos'
 import Portrait from '../components/Portrait'
 
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@$%#&*<>/[]{}'
@@ -72,39 +73,11 @@ function createScramble(text: string, revealedCount: number) {
   }).join('')
 }
 
-const funPhotos = [
-  '/media/zion.png',
-  '/media/pp.png',
-  '/media/snow.png',
-  '/media/sun.JPG',
-  '/media/rainier.png'
-]
-
 export default function Home() {
-  const [isCarouselRevealed, setIsCarouselRevealed] = useState(() => (
-    typeof window !== 'undefined' && window.sessionStorage.getItem('portrait-color-revealed') === 'true'
-  ))
   const heading = "Hi, I'm Mohammed."
   const firstParagraph = "I'm a software engineer, filmmaker, and first-gen Bangladeshi-American."
   const secondParagraph = "I'm currently a senior studying EECS at UC Berkeley. I focus on building innovative solutions at the intersection of human-computer interaction and AI. Previously, I interned at OpenAI and AWS."
   const thirdParagraph = 'Outside of work, I like creating short films, playing tabla, video games, weightlifting, and hiking (check out the latest hikes below!)'
-
-  useEffect(() => {
-    if (isCarouselRevealed) return
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) {
-      window.sessionStorage.setItem('portrait-color-revealed', 'true')
-      setIsCarouselRevealed(true)
-      return
-    }
-
-    const timerId = window.setTimeout(() => {
-      window.sessionStorage.setItem('portrait-color-revealed', 'true')
-    }, 8200)
-
-    return () => window.clearTimeout(timerId)
-  }, [isCarouselRevealed])
 
   return (
     <section id="home" className="home-shell scroll-section">
@@ -127,20 +100,7 @@ export default function Home() {
                 <ScrambleText text={thirdParagraph} delay={1120} duration={1500} />
               </p>
             </div>
-            <div
-              className={`about-carousel-wrap ${isCarouselRevealed ? 'is-revealed' : 'is-revealing'}`}
-              aria-label="Personal photo carousel"
-            >
-              <div className="about-carousel-track">
-                {[...funPhotos, ...funPhotos].map((photo, index) => (
-                  <div key={`${photo}-${index}`} className="about-carousel-item">
-                    <img className="carousel-image-base" src={photo} alt="" loading="lazy" />
-                    <img className="carousel-image-color" src={photo} alt="" loading="lazy" aria-hidden />
-                  </div>
-                ))}
-              </div>
-              <div className="carousel-scroll-cue" aria-hidden />
-            </div>
+            <HikePhotos />
           </div>
         </div>
       </div>

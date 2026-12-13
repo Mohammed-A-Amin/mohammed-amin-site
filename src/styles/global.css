@@ -451,16 +451,6 @@ img {
   visibility: hidden;
 }
 
-@keyframes carousel-color-reveal {
-  0% {
-    opacity: 0;
-  }
-
-  100% {
-    opacity: 1;
-  }
-}
-
 .about-content {
   min-width: 0;
   max-width: 620px;
@@ -579,124 +569,198 @@ img {
   background: var(--surface-muted);
 }
 
-.about-carousel-wrap {
-  position: relative;
-  width: min(100%, 600px);
-  margin-top: clamp(22px, 3vw, 34px);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--surface) 74%, transparent);
+.hike-photos {
+  display: grid;
+  grid-template-columns: clamp(100px, 10vw, 118px) minmax(0, 280px);
+  align-items: start;
+  gap: clamp(12px, 2vw, 28px);
+  margin-top: clamp(18px, 2vw, 26px);
+  padding: 4px 0 8px;
 }
 
-.about-carousel-wrap::before,
-.about-carousel-wrap::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  z-index: 2;
-  width: 70px;
-  pointer-events: none;
-}
-
-.about-carousel-wrap::before {
-  left: 0;
-  background: linear-gradient(90deg, var(--surface), transparent);
-}
-
-.about-carousel-wrap::after {
-  right: 0;
-  background: linear-gradient(270deg, var(--surface), transparent);
-}
-
-.about-carousel-track {
-  display: flex;
-  width: max-content;
-  gap: 10px;
-  padding: 10px;
-  animation: about-carousel-slide 34s linear infinite;
-}
-
-.about-carousel-wrap:hover .about-carousel-track {
-  animation-play-state: paused;
-}
-
-.about-carousel-item {
-  position: relative;
-  width: clamp(118px, 10vw, 154px);
-  aspect-ratio: 4 / 3;
-  flex: 0 0 auto;
-  overflow: hidden;
-  border: 1px solid var(--line);
+.hike-camera {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 3px 0;
+  border: 0;
   border-radius: var(--radius-sm);
-  background: var(--surface-soft);
+  background: transparent;
+  -webkit-tap-highlight-color: rgb(210 221 244 / 12%);
+  cursor: pointer;
 }
 
-.about-carousel-item img {
+.hike-camera:focus-visible,
+.hike-print:focus-within {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.hike-knight {
+  position: relative;
+  display: block;
+  width: clamp(56px, 6vw, 68px);
+  filter: drop-shadow(0 0 1px rgb(202 213 241 / 45%));
+}
+
+.hike-knight-art {
   display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 166 / 300;
+  mask: url('/media/hikes/knight-front-mask.svg') center / 100% 100% no-repeat;
+}
+
+.hike-camera-prop {
+  position: absolute;
+  top: 56%;
+  left: 31%;
+  width: 54%;
+  height: 14%;
+  transform: rotate(-5deg);
+  border: 1.5px solid #171820;
+  border-radius: 3px;
+  background:
+    linear-gradient(#fff0c6, #dac998) 12% 18% / 21% 18% no-repeat,
+    linear-gradient(#c3c4c5 34%, #424454 35% 80%, #b0b3b6 81%);
+}
+
+.hike-camera-prop::before {
+  content: "";
+  position: absolute;
+  right: 12%;
+  top: 50%;
+  height: 84%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border: 1px solid #222631;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #daeeec 0 10%, #465d6d 16%, #1a2836 46%, #647481 72%, #b5b9bf 78%);
+}
+
+.hike-camera-prop::after {
+  content: "";
+  position: absolute;
+  inset: 30% -12% 0;
+  background:
+    radial-gradient(ellipse 10% 52% at 9% 58%, #343340, #14141c 76%, transparent 92%),
+    radial-gradient(ellipse 10% 52% at 91% 47%, #343340, #14141c 76%, transparent 92%);
+}
+
+.hike-camera-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted-strong);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.hike-camera:is(:hover, :focus-visible) .hike-camera-label {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hike-print {
+  width: calc(100% - 8px);
+  margin: 4px 0 0 2px;
+  padding: 7px 7px 5px;
+  border-radius: 2px;
+  background: #f1ecdf;
+  color: #302c26;
+  box-shadow: 1px 5px 14px rgb(0 0 0 / 28%);
+  transform: rotate(2deg);
+  transform-origin: 0 55%;
+}
+
+.hike-print.is-vertical {
+  max-width: 140px;
+}
+
+.hike-print a {
+  display: block;
+  background: #d6d0c4;
+  cursor: zoom-in;
+}
+
+.hike-print img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
-.carousel-image-base {
-  filter: grayscale(1) contrast(1.08) brightness(0.94);
+.hike-print.is-vertical img {
+  aspect-ratio: 2 / 3;
 }
 
-.carousel-image-color {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
+.hike-print figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 2px 1px;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.25;
 }
 
-.about-carousel-wrap.is-revealing .carousel-image-color {
-  animation: carousel-color-reveal 4.9s ease 3s forwards;
+.hike-frame-count {
+  color: #625d53;
+  font: 10px/1.4 ui-monospace, monospace;
+  white-space: nowrap;
 }
 
-.about-carousel-wrap.is-revealed .carousel-image-base {
-  filter: none;
-}
-
-.about-carousel-wrap.is-revealed .carousel-image-color {
-  display: none;
-}
-
-.carousel-scroll-cue {
-  display: none;
-}
-
-@keyframes about-carousel-slide {
-  from {
-    transform: translateX(0);
+@media (prefers-reduced-motion: no-preference) {
+  .hike-knight {
+    animation: hike-hover 2.4s ease-in-out 2;
   }
 
-  to {
-    transform: translateX(-50%);
+  .hike-camera:is(:hover, :focus-visible) .hike-knight {
+    animation-iteration-count: infinite;
   }
-}
 
-@keyframes carousel-scroll-cue {
-  0%,
-  72%,
-  100% {
+  .hike-knight.just-shot::after {
+    content: "";
+    position: absolute;
+    left: 43%;
+    top: 60%;
+    width: 32%;
+    aspect-ratio: 1;
+    background: #fff3cb;
+    clip-path: polygon(50% 0, 59% 39%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
     opacity: 0;
-    transform: translate(-50%, -50%) translateX(0);
+    animation: hike-shutter 320ms ease-out;
   }
 
-  8%,
-  34% {
-    opacity: 0.82;
+  .hike-print {
+    animation: hike-print-out 480ms cubic-bezier(0.2, 0.75, 0.3, 1);
   }
 
-  18% {
-    transform: translate(-50%, -50%) translateX(-9px);
+  .hike-print img.is-developed {
+    animation: hike-develop 720ms ease-out;
   }
+}
 
-  42% {
-    opacity: 0;
-    transform: translate(-50%, -50%) translateX(14px);
-  }
+@keyframes hike-hover {
+  50% { transform: translateY(-5px) rotate(-2deg); }
+}
+
+@keyframes hike-shutter {
+  0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.25); }
+  24% { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes hike-print-out {
+  from { opacity: 0; transform: translate(-22%, -8%) scale(0.56) rotate(-10deg); }
+  76% { opacity: 1; transform: translate(1%, 0) scale(1.01) rotate(3deg); }
+  to { transform: rotate(2deg); }
+}
+
+@keyframes hike-develop {
+  from { opacity: 0.14; filter: sepia(0.5) saturate(0.4) contrast(0.7); }
+  to { opacity: 1; filter: none; }
 }
 
 .scroll-section {
@@ -1397,76 +1461,6 @@ img {
 
   .button {
     width: 100%;
-  }
-
-  .about-carousel-wrap {
-    margin-top: 20px;
-  }
-
-  .about-carousel-wrap::before,
-  .about-carousel-wrap::after {
-    width: 44px;
-  }
-
-  .about-carousel-track {
-    overflow-x: auto;
-    width: 100%;
-    animation: none;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .about-carousel-track::-webkit-scrollbar {
-    display: none;
-  }
-
-  .about-carousel-item {
-    width: min(58vw, 190px);
-    scroll-snap-align: start;
-  }
-
-  .carousel-scroll-cue {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    z-index: 4;
-    display: grid;
-    width: 46px;
-    height: 30px;
-    place-items: center;
-    pointer-events: none;
-    border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
-    border-radius: var(--radius-sm);
-    background: color-mix(in srgb, var(--surface) 64%, transparent);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
-    animation: carousel-scroll-cue 8.5s ease-in-out infinite;
-  }
-
-  .carousel-scroll-cue::before,
-  .carousel-scroll-cue::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    display: block;
-    border-radius: 999px;
-    transform: translate(-50%, -50%);
-  }
-
-  .carousel-scroll-cue::before {
-    width: 20px;
-    height: 1.5px;
-    background: color-mix(in srgb, var(--text) 70%, transparent);
-  }
-
-  .carousel-scroll-cue::after {
-    width: 8px;
-    height: 8px;
-    margin-left: 8px;
-    border-top: 1.5px solid color-mix(in srgb, var(--text) 70%, transparent);
-    border-right: 1.5px solid color-mix(in srgb, var(--text) 70%, transparent);
-    border-radius: 0;
-    transform: translate(-50%, -50%) rotate(45deg);
   }
 
   .search-backdrop {
