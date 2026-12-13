@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
-import HikePhotos from '../components/HikePhotos'
+import { useCallback, useEffect, useState } from 'react'
+import HikePhotos, { hikePhotos } from '../components/HikePhotos'
+import KnightCamera from '../components/KnightCamera'
 import Portrait from '../components/Portrait'
 
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@$%#&*<>/[]{}'
@@ -74,16 +75,21 @@ function createScramble(text: string, revealedCount: number) {
 }
 
 export default function Home() {
+  const [selectedHike, setSelectedHike] = useState(-1)
+  const takePhoto = useCallback(() => setSelectedHike((current) => (current + 1) % hikePhotos.length), [])
   const heading = "Hi, I'm Mohammed."
   const firstParagraph = "I'm a software engineer, filmmaker, and first-gen Bangladeshi-American."
   const secondParagraph = "I'm currently a senior studying EECS at UC Berkeley. I focus on building innovative solutions at the intersection of human-computer interaction and AI. Previously, I interned at OpenAI and AWS."
-  const thirdParagraph = 'Outside of work, I like creating short films, playing tabla, video games, weightlifting, and hiking (check out the latest hikes below!)'
+  const thirdParagraph = 'Outside of work, I like creating short films, playing tabla, video games, weightlifting, and hiking.'
 
   return (
     <section id="home" className="home-shell scroll-section">
       <div className="home-intro">
         <div className="about-layout">
-          <Portrait />
+          <div className="portrait-stage">
+            <Portrait />
+            <KnightCamera galleryOpen={selectedHike >= 0} onCapture={takePhoto} />
+          </div>
           <div className="about-content">
             <h1 className="about-title">
               {heading}
@@ -100,8 +106,8 @@ export default function Home() {
                 <ScrambleText text={thirdParagraph} delay={1120} duration={1500} />
               </p>
             </div>
-            <HikePhotos />
           </div>
+          <HikePhotos selected={selectedHike} onSelect={setSelectedHike} />
         </div>
       </div>
     </section>
