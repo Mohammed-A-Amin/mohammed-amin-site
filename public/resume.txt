@@ -36,8 +36,8 @@ Developed ScenicSynth for learning coordinated physical tasks, improving code sy
 Engineered an AR interface in Scenic for spatio-temporal and verbal data collection using C# and OpenAI Whisper.
 Synchronized AR trajectory streams with verbal data across Firebase and Firestore for real-time execution in 3.8 seconds.
 
-Lead Instructor, UC Berkeley Extended Reality Development DeCal, 2023 to Present.
-Lead and teach Berkeley's largest student-run XR development course, mentoring students from first exposure to shipping AR and VR applications.
+Lead Instructor, UC Berkeley Extended Reality Development DeCal, 2023 to 2025.
+Led and taught Berkeley's largest student-run XR development course, mentoring students from first exposure to shipping AR and VR applications.
 
 Selected Projects
 Interactive Program Synthesis for Modeling Collaborative Physical Activities from Narrated Demonstrations, 2025.

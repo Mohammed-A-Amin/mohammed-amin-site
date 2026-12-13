@@ -65,11 +65,11 @@ const experience: ExperienceItem[] = [
     logo: '/logos/bair.jpg'
   },
   {
-    period: '2023 - Present',
+    period: '2023 - 2025',
     title: 'Lead Instructor',
     organization: 'UC Berkeley Extended Reality Development DeCal',
     bullets: [
-      'Lead and teach Berkeley\'s largest student-run XR development course, mentoring students from first exposure to shipping AR/VR applications.'
+      'Led and taught Berkeley\'s largest student-run XR development course, mentoring students from first exposure to shipping AR/VR applications.'
     ],
     tags: ['UnityXR', 'C#'],
     logo: '/logos/xr.jpeg'

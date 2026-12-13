@@ -22,6 +22,9 @@ export default function Experience() {
         >
           LinkedIn <ExternalLink size={14} aria-hidden />
         </a>
+        <p className="page-note">
+          I&apos;ve had the chance to work, research, and build with many talented people across different industries, companies, and teams.
+        </p>
       </header>
       <ol className="experience-list" role="list">
         {entries.map((item, index) => (
@@ -31,8 +34,11 @@ export default function Experience() {
             </span>
             <span className="experience-marker" data-current={item.period.endsWith('Present')} aria-hidden />
             <div className="experience-role">
-              <h2>{item.organization}</h2>
-              <p>{item.title}</p>
+              <img className="experience-logo" src={item.logo} alt="" width={32} height={32} />
+              <div>
+                <h2>{item.organization}</h2>
+                <p>{item.title}</p>
+              </div>
             </div>
             <p className="experience-period">{item.period.replace(' - ', ' – ')}</p>
           </li>
