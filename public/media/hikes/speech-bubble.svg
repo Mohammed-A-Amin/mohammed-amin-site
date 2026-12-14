@@ -1,5 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 30" preserveAspectRatio="none" shape-rendering="crispEdges">
-  <path fill="#282431" d="M4 0h68v2h2v2h2v16h-2v2h-2v2H18v2h-4v2h-4v2H6v-6H4v-2H2v-2H0V4h2V2h2z"/>
-  <path fill="#fff7e4" d="M4 4h2V2h64v2h2v2h2v12h-2v2h-2v2H16v2h-4v2H8v-4H6v-2H4v-2H2V6h2z"/>
-  <path fill="#e5d9c3" d="M6 20h64v2H16v2h-4v2H8v-4H6z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 100" preserveAspectRatio="none">
+  <defs>
+    <g id="wing" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M102 18C89 18 90 5 78 5C68 5 67 14 74 14C79 14 79 9 76 9M93 17C72 20 68 4 48 10C39 13 32 19 21 15" fill="none" stroke="#fff" stroke-width="2.6"/>
+      <path d="M99 16C90 10 94 4 86 1C96 1 99 9 99 16M62 15C48 7 46 24 29 19C46 21 46 9 62 15"/>
+      <circle cx="65" cy="7" r="1.8"/>
+    </g>
+    <g id="crown">
+      <use href="#wing"/>
+      <use href="#wing" transform="translate(208 0) scale(-1 1)"/>
+      <path d="M104 1Q106 10 111 11Q106 14 104 21Q102 14 97 11Q102 10 104 1"/>
+    </g>
+    <g id="edge">
+      <path d="M29 15Q9 18 9 33Q9 41 2 46Q9 51 9 59Q9 74 29 77" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <path d="M17 29Q10 46 17 63Q6 46 17 29M21 40L24 46L21 52L18 46Z"/>
+    </g>
+  </defs>
+  <path fill="#060609" stroke="#060609" stroke-width="5" stroke-linejoin="round" d="M3 46C14 38 1 16 32 13L77 6L104 10L131 6L176 13C207 16 194 38 205 46C194 54 207 76 176 79L131 86L104 82L77 86L46 79Q35 92 12 96Q25 88 25 77C2 72 14 54 3 46Z"/>
+  <g fill="white">
+    <use href="#edge"/>
+    <use href="#edge" transform="translate(208 0) scale(-1 1)"/>
+    <use href="#crown"/>
+    <use href="#crown" transform="translate(0 92) scale(1 -1)"/>
+    <path d="M25 76Q27 87 11 97Q37 94 48 78Q35 89 23 91Q30 84 29 76Z"/>
+  </g>
 </svg>

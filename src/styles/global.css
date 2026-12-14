@@ -623,17 +623,40 @@ img {
 
 .knight-speech {
   position: absolute;
-  left: 79%;
-  bottom: 62%;
+  left: 83%;
+  bottom: 58%;
   width: max-content;
-  padding: 0.32em 0.52em 0.72em;
-  color: #282431;
+  padding: 16px max(15px, 0.76em) 20px;
+  color: #fff;
   background: url('/media/hikes/speech-bubble.svg') center / 100% 100% no-repeat;
-  font: 600 0.875rem/1 'Cinzel', Georgia, serif;
-  letter-spacing: 0.015em;
-  text-transform: capitalize;
-  white-space: nowrap;
-  filter: drop-shadow(1px 2px 0 rgb(29 26 35 / 35%));
+  font: 600 0.8125rem/1 'Cinzel', Georgia, serif;
+  letter-spacing: 0.005em;
+  white-space: pre;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 55%));
+  transform-origin: 12% 90%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .knight-speech {
+    --speech-delay: 1.5s;
+    animation: knight-speak 300ms var(--speech-delay) backwards;
+  }
+
+  .knight-speech > span {
+    display: inline-block;
+    animation: knight-letter 140ms ease-out backwards;
+  }
+}
+
+@keyframes knight-speak {
+  from { visibility: hidden; opacity: 0; transform: scale(0.55) translateY(5px); }
+  65% { opacity: 1; transform: scale(1.045); }
+  to { visibility: visible; transform: scale(1); }
+}
+
+@keyframes knight-letter {
+  from { opacity: 0; transform: translateY(0.18em); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (forced-colors: active) {

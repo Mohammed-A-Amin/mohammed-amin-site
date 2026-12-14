@@ -150,7 +150,15 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
           </g>
         </g>
       </svg>
-      {!galleryOpen && <span className="knight-speech" aria-hidden="true">click me!</span>}
+      {!galleryOpen && (
+        <span className="knight-speech" aria-hidden="true">
+          {Array.from('Click Me!', (letter, index) => (
+            <span key={index} style={{ animationDelay: `calc(var(--speech-delay) + ${200 + index * 85}ms)` }}>
+              {letter}
+            </span>
+          ))}
+        </span>
+      )}
     </button>
   )
 }
