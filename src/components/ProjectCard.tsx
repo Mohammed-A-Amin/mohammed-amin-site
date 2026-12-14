@@ -1,3 +1,4 @@
+import CardThumbnail from './CardThumbnail'
 import useStarReveal from './useStarReveal'
 
 export type Project = {
@@ -21,14 +22,7 @@ export default function ProjectCard({ p }: { p: Project }) {
       onFocus={reveal.revealFromCenter}
       onClick={reveal.revealFromCenter}
     >
-      <div className={`thumb star-reveal${reveal.isColor ? ' is-color' : ''}`}>
-        {p.image && (
-          <>
-            <img {...reveal.imageProps} src={p.image} alt="" />
-            <canvas {...reveal.canvasProps} />
-          </>
-        )}
-      </div>
+      <CardThumbnail src={p.image} reveal={reveal} />
       <div className="card-body">
         <div className="card-meta-row">
           {p.year && <span className="eyebrow">{p.year}</span>}

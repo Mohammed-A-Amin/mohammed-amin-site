@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import CardThumbnail from './CardThumbnail'
 import Modal from './Modal'
+import useStarReveal from './useStarReveal'
 import { toEmbedUrl } from '../utils'
 
 export type Film = {
@@ -13,13 +15,22 @@ export type Film = {
 
 export default function FilmCard({ f }: { f: Film }) {
   const [open, setOpen] = useState(false)
+  const reveal = useStarReveal(`film-color:${f.title}`)
   const embed = f.videoUrl ? toEmbedUrl(f.videoUrl) : null
+
   return (
     <>
-      <button className="card film-card grid-item six" onClick={() => setOpen(true)}>
-        <div className="thumb">
-          {f.thumbnail && <img src={f.thumbnail} alt="" />}
-        </div>
+      <button
+        type="button"
+        className="card film-card grid-item six"
+        onPointerEnter={reveal.revealOnHover}
+        onFocus={reveal.revealFromCenter}
+        onClick={() => {
+          reveal.revealFromCenter()
+          setOpen(true)
+        }}
+      >
+        <CardThumbnail src={f.thumbnail} reveal={reveal} />
         <div className="card-body">
           <div className="card-meta-row">
             <div className="card-meta-left">

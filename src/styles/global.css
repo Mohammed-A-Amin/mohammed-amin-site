@@ -899,16 +899,12 @@ img {
   border-radius: var(--radius-md);
   box-shadow: none;
   cursor: pointer;
-  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .card:hover {
   border-color: var(--line-strong);
   box-shadow: var(--shadow);
-}
-
-.film-card:hover {
-  transform: translateY(-2px);
 }
 
 .card:focus-visible,
@@ -1024,16 +1020,6 @@ img {
   overflow: hidden;
   background: var(--surface-soft);
   border-bottom: 1px solid var(--line);
-}
-
-.film-card .thumb img {
-  filter: saturate(0.96);
-  transition: transform 240ms ease, filter 240ms ease;
-}
-
-.film-card:hover .thumb img {
-  transform: scale(1.018);
-  filter: saturate(1.02);
 }
 
 .experience-page-header {
