@@ -79,6 +79,12 @@
         "Engineered an AR interface in Scenic for spatio-temporal and verbal data collection using C# and OpenAI Whisper.",
         "Synchronized AR trajectory streams with verbal data across Firebase and Firestore for real-time execution in 3.8 seconds."
       ]
+    },
+    {
+      "name": "Accenture",
+      "position": "Technology Consulting Intern",
+      "startDate": "2022",
+      "endDate": "2022"
     }
   ],
   "skills": [

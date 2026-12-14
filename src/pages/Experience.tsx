@@ -15,27 +15,30 @@ export default function Experience() {
         </p>
       </header>
       <ol className="experience-list" role="list">
-        {entries.map((item, index) => (
-          <li key={`${item.organization}-${item.title}`} className="experience-entry">
-            <span className="experience-year" aria-hidden>
-              {item.startYear !== entries[index - 1]?.startYear && item.startYear}
-            </span>
-            <span className="experience-marker" data-current={item.period.endsWith('Present')} aria-hidden />
-            <div className="experience-role">
-              <span className="experience-logos" aria-hidden="true">
-                <img className="experience-logo" src={item.logo} alt="" width={32} height={32} />
-                {item.partnerLogo && (
-                  <img className="experience-partner-logo" src={item.partnerLogo} alt="" width={22} height={22} />
-                )}
-              </span>
-              <div>
-                <h2>{item.organization}</h2>
-                <p>{item.title}</p>
+        {entries.map((item, index) => {
+          const yearLabel = item.startYear !== entries[index - 1]?.startYear ? item.startYear : undefined
+          const showPeriod = item.period !== yearLabel
+
+          return (
+            <li key={`${item.organization}-${item.title}`} className="experience-entry">
+              <span className="experience-year" aria-hidden={showPeriod}>{yearLabel}</span>
+              <span className="experience-marker" data-current={item.period.endsWith('Present')} aria-hidden />
+              <div className="experience-role">
+                <span className="experience-logos" aria-hidden="true">
+                  <img className="experience-logo" src={item.logo} alt="" width={32} height={32} />
+                  {item.partnerLogo && (
+                    <img className="experience-partner-logo" src={item.partnerLogo} alt="" width={22} height={22} />
+                  )}
+                </span>
+                <div>
+                  <h2>{item.organization}</h2>
+                  <p>{item.title}</p>
+                </div>
               </div>
-            </div>
-            <p className="experience-period">{item.period.replace(' - ', ' – ')}</p>
-          </li>
-        ))}
+              {showPeriod && <p className="experience-period">{item.period.replace(' - ', ' – ')}</p>}
+            </li>
+          )
+        })}
       </ol>
     </section>
   )

@@ -75,6 +75,12 @@ const experience: ExperienceItem[] = [
     ],
     tags: ['UnityXR', 'C#'],
     logo: '/logos/xr.jpeg'
+  },
+  {
+    period: '2022',
+    title: 'Technology Consulting Intern',
+    organization: 'Accenture',
+    logo: '/logos/accenture.svg'
   }
 ]
 

@@ -39,6 +39,8 @@ Synchronized AR trajectory streams with verbal data across Firebase and Firestor
 Lead Instructor, UC Berkeley Extended Reality Development DeCal, 2023 to 2025.
 Led and taught Berkeley's largest student-run XR development course, mentoring students from first exposure to shipping AR and VR applications.
 
+Technology Consulting Intern, Accenture, 2022.
+
 Selected Projects
 Worldblox, 2026.
 Built a world-to-Roblox generator that compiles OpenStreetMap footprints and LiDAR into textured MeshParts, using TypeSafe Jev to infer building use for facade selection. On 807 paired Berkeley roof samples, V22 achieved 0.18 m median height error versus 3.71 m for Arnis-Roblox.
