@@ -43,7 +43,7 @@ Technology Consulting Intern, Accenture, 2022.
 
 Selected Projects
 Worldblox, 2026.
-Built a world-to-Roblox generator that compiles OpenStreetMap footprints and LiDAR into textured MeshParts, using TypeSafe Jev to infer building use for facade selection. On 807 paired Berkeley roof samples, V22 achieved 0.18 m median height error versus 3.71 m for Arnis-Roblox.
+Built a high-fidelity world-to-Roblox generator that reconstructs real places as walkable environments, using TypeSafe Jev to infer building use and guide facade selection.
 
 Interactive Program Synthesis for Modeling Collaborative Physical Activities from Narrated Demonstrations, 2025.
 Co-authored research on learning collaborative physical tasks from narrated mixed-reality demonstrations by representing behavior as editable programs, enabling users to inspect and iteratively refine system logic.

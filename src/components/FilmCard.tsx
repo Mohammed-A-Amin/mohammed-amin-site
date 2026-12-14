@@ -16,7 +16,7 @@ export default function FilmCard({ f }: { f: Film }) {
   const embed = f.videoUrl ? toEmbedUrl(f.videoUrl) : null
   return (
     <>
-      <button className="card grid-item six" onClick={() => setOpen(true)}>
+      <button className="card film-card grid-item six" onClick={() => setOpen(true)}>
         <div className="thumb">
           {f.thumbnail && <img src={f.thumbnail} alt="" />}
         </div>

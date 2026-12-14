@@ -1,3 +1,5 @@
+import useStarReveal from './useStarReveal'
+
 export type Project = {
   title: string
   description: string
@@ -9,13 +11,23 @@ export type Project = {
 }
 
 export default function ProjectCard({ p }: { p: Project }) {
+  const reveal = useStarReveal(`project-color:${p.title}`)
+
   return (
     <a
       href={p.link || '#'} target={p.link ? '_blank' : undefined} rel={p.link ? 'noreferrer' : undefined}
       className="card grid-item six"
+      onPointerEnter={reveal.revealOnHover}
+      onFocus={reveal.revealFromCenter}
+      onClick={reveal.revealFromCenter}
     >
-      <div className="thumb">
-        {p.image && <img src={p.image} alt="" />}
+      <div className={`thumb star-reveal${reveal.isColor ? ' is-color' : ''}`}>
+        {p.image && (
+          <>
+            <img {...reveal.imageProps} src={p.image} alt="" />
+            <canvas {...reveal.canvasProps} />
+          </>
+        )}
       </div>
       <div className="card-body">
         <div className="card-meta-row">

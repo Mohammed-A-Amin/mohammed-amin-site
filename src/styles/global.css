@@ -410,6 +410,7 @@ img {
 }
 
 .portrait {
+  --reveal-brightness: 0.94;
   display: block;
   position: relative;
   width: 100%;
@@ -432,16 +433,19 @@ img {
   outline-offset: 4px;
 }
 
-.portrait img {
+.portrait img,
+.thumb img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 56%;
-  filter: grayscale(1) contrast(1.08) brightness(0.94);
 }
 
-.portrait-reveal {
+.star-reveal img {
+  filter: grayscale(1) contrast(1.08) brightness(var(--reveal-brightness, 0.62));
+}
+
+.star-reveal canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -449,11 +453,11 @@ img {
   pointer-events: none;
 }
 
-.portrait.is-color img {
+.star-reveal.is-color img {
   filter: none;
 }
 
-.portrait.is-color .portrait-reveal {
+.star-reveal.is-color canvas {
   visibility: hidden;
 }
 
@@ -899,9 +903,12 @@ img {
 }
 
 .card:hover {
-  transform: translateY(-2px);
   border-color: var(--line-strong);
   box-shadow: var(--shadow);
+}
+
+.film-card:hover {
+  transform: translateY(-2px);
 }
 
 .card:focus-visible,
@@ -1011,6 +1018,7 @@ img {
 }
 
 .thumb {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -1018,16 +1026,12 @@ img {
   border-bottom: 1px solid var(--line);
 }
 
-.thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.film-card .thumb img {
   filter: saturate(0.96);
   transition: transform 240ms ease, filter 240ms ease;
 }
 
-.card:hover .thumb img {
+.film-card:hover .thumb img {
   transform: scale(1.018);
   filter: saturate(1.02);
 }
