@@ -5,6 +5,7 @@ export type ExperienceItem = {
   bullets?: string[]
   tags?: string[]
   logo: string
+  partnerLogo?: string
 }
 
 const experience: ExperienceItem[] = [
@@ -18,7 +19,7 @@ const experience: ExperienceItem[] = [
   {
     period: 'May 2025 - Aug 2025',
     title: 'Software Engineer Intern',
-    organization: 'Amazon Web Services (EC2 Private Pricing Org)',
+    organization: 'Amazon Web Services',
     bullets: [
       'Built middle-of-month support in the EC2 PRC Console, enabling late enterprise contract onboarding and reducing on-call load by 16%.',
       'Implemented subscription time tracking across EC2 pricing models with Java and DynamoDB, cutting escalations across 86+ support tickets.',
@@ -62,7 +63,8 @@ const experience: ExperienceItem[] = [
       'Synchronized AR trajectory streams with verbal data across Firebase and Firestore for real-time execution in 3.8s.'
     ],
     tags: ['Scenic', 'UnityXR', 'C#', 'Firebase', 'Typesense', 'Web Sockets', 'Meta Quest SDK'],
-    logo: '/logos/bair.jpg'
+    logo: '/logos/bair.jpg',
+    partnerLogo: '/logos/meta.svg'
   },
   {
     period: '2023 - 2025',

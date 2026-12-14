@@ -15,7 +15,7 @@ Software Engineering, Artificial Intelligence, AI Systems, Human-Computer Intera
 Experience
 Member of Technical Staff Intern, OpenAI, May 2026 to August 2026.
 
-Software Engineer Intern, Amazon Web Services EC2 Private Pricing, May 2025 to August 2025.
+Software Engineer Intern, Amazon Web Services, May 2025 to August 2025.
 Built middle-of-month support in the EC2 PRC Console, enabling late enterprise contract onboarding and reducing on-call load by 16%.
 Implemented subscription time tracking across EC2 pricing models with Java and DynamoDB, cutting escalations across more than 86 support tickets.
 Engineered async purchase analysis and refund ticketing with EventBridge, Lambda, Athena, S3, and Step Functions.
@@ -41,7 +41,7 @@ Led and taught Berkeley's largest student-run XR development course, mentoring s
 
 Selected Projects
 Worldblox, 2026.
-Co-developed a Python generator that turns map and elevation data into walkable Roblox worlds. Recreated UC Berkeley's campus, San Francisco's waterfront, and the streets around Gangnam Station in Seoul.
+Built a world-to-Roblox generator that compiles OpenStreetMap footprints and LiDAR into textured MeshParts, using TypeSafe Jev to infer building use for facade selection. On 807 paired Berkeley roof samples, V22 achieved 0.18 m median height error versus 3.71 m for Arnis-Roblox.
 
 Interactive Program Synthesis for Modeling Collaborative Physical Activities from Narrated Demonstrations, 2025.
 Co-authored research on learning collaborative physical tasks from narrated mixed-reality demonstrations by representing behavior as editable programs, enabling users to inspect and iteratively refine system logic.

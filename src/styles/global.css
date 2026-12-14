@@ -1070,12 +1070,31 @@ img {
   gap: var(--logo-gap);
 }
 
+.experience-logos {
+  position: relative;
+  width: var(--logo-size);
+  height: var(--logo-size);
+}
+
 .experience-logo {
   width: var(--logo-size);
   height: var(--logo-size);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--surface-soft);
+  object-fit: contain;
+}
+
+.experience-partner-logo {
+  position: absolute;
+  right: -4px;
+  bottom: -5px;
+  width: 68%;
+  height: 68%;
+  padding: 2px;
+  border-radius: var(--radius-xs);
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--bg);
   object-fit: contain;
 }
 

@@ -3,9 +3,9 @@ import type { Project } from '../components/ProjectCard'
 const projects: Project[] = [
   {
     title: 'Worldblox',
-    description: 'My CS180 team built a generator that turns maps and elevation data into walkable Roblox worlds. We used it to recreate UC Berkeley’s campus, San Francisco’s waterfront, and the streets around Gangnam Station in Seoul.',
+    description: 'Built a world-to-Roblox generator targeting state-of-the-art reconstruction accuracy. It compiles OpenStreetMap footprints and LiDAR into textured MeshParts, using TypeSafe Jev to infer building use for facade selection. On 807 paired Berkeley roof samples, V22 achieved 0.18 m median height error versus 3.71 m for Arnis-Roblox.',
     year: '2026',
-    tags: ['Python', 'OpenStreetMap', 'LiDAR', 'Roblox Studio'],
+    tags: ['Python', 'TypeSafe Jev', 'Shapely', 'trimesh', 'OpenCV', 'OpenStreetMap', 'LiDAR', 'Roblox Studio'],
     link: 'https://worldblox-cs180.vercel.app/',
     image: '/media/worldblox.webp'
   },

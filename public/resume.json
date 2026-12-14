@@ -37,7 +37,7 @@
     },
     {
       "name": "Amazon Web Services",
-      "position": "Software Engineer Intern, EC2 Private Pricing",
+      "position": "Software Engineer Intern",
       "startDate": "2025-05",
       "endDate": "2025-08",
       "highlights": [
@@ -103,7 +103,7 @@
     {
       "name": "Worldblox",
       "url": "https://worldblox-cs180.vercel.app/",
-      "description": "Co-developed a Python generator that turns map and elevation data into walkable Roblox worlds, with reconstructions in Berkeley, San Francisco, and Seoul."
+      "description": "Built a world-to-Roblox generator that compiles OpenStreetMap footprints and LiDAR into textured MeshParts, using TypeSafe Jev to infer building use for facade selection. On 807 paired Berkeley roof samples, V22 achieved 0.18 m median height error versus 3.71 m for Arnis-Roblox."
     },
     {
       "name": "Interactive Program Synthesis for Modeling Collaborative Physical Activities from Narrated Demonstrations",
