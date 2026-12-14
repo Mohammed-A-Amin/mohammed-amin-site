@@ -1,3 +1,9 @@
+@font-face {
+  font-family: 'Tiny5';
+  src: url('/fonts/tiny5/tiny5-latin.woff2') format('woff2');
+  font-display: swap;
+}
+
 :root {
   --bg: #fbfbfb;
   --surface: #ffffff;
@@ -579,12 +585,13 @@ img {
   left: 6px;
   bottom: 6px;
   display: block;
+  overflow: visible;
   width: clamp(60px, 24%, 80px);
   padding: 0;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
-  cursor: grab;
+  cursor: pointer;
   touch-action: pan-y;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -607,6 +614,29 @@ img {
   aspect-ratio: 224 / 345;
   pointer-events: none;
   filter: drop-shadow(0 1px 1px rgb(18 18 27 / 75%));
+}
+
+.knight-speech {
+  position: absolute;
+  left: 79%;
+  bottom: 62%;
+  width: max-content;
+  padding: 0.22em 0.58em 0.62em;
+  color: #282431;
+  background: url('/media/hikes/speech-bubble.svg') center / 100% 100% no-repeat;
+  font: 400 1rem/1 'Tiny5', ui-monospace, monospace;
+  white-space: nowrap;
+  filter: drop-shadow(1px 2px 0 rgb(29 26 35 / 35%));
+}
+
+@media (forced-colors: active) {
+  .knight-speech {
+    padding-block: 0.22em;
+    border: 2px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+    filter: none;
+  }
 }
 
 .hike-gallery {

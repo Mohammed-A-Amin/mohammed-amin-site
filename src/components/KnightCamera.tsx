@@ -10,7 +10,6 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
   const svg = useRef<SVGSVGElement>(null)
   const animation = useRef<ReturnType<typeof animateKnight>>()
   const input = useRef({ hovering: false, focused: false, pressed: false, shotAt: -Infinity, facing: 0, twist: 0 })
-  const hoverTimer = useRef<number>()
   const shutterTimer = useRef<number>()
   const drag = useRef<{ id: number; x: number; y: number; facing: number }>()
   const suppressClick = useRef(false)
@@ -24,7 +23,6 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
     animation.current = animateKnight(svg.current!, button.current!, input.current)
     return () => {
       animation.current?.stop()
-      window.clearTimeout(hoverTimer.current)
       window.clearTimeout(shutterTimer.current)
     }
   }, [])
@@ -38,7 +36,6 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
   }
 
   function shoot() {
-    window.clearTimeout(hoverTimer.current)
     const now = performance.now()
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (!reducedMotion && now - input.current.shotAt < SHOT_MS) return
@@ -49,7 +46,6 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
 
   function startDrag(event: PointerEvent<HTMLButtonElement>) {
     if (!event.isPrimary || event.button !== 0) return
-    window.clearTimeout(hoverTimer.current)
     suppressClick.current = false
     drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, facing }
     input.current.pressed = true
@@ -78,14 +74,10 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
   return (
     <button
       ref={button} type="button" className="hike-camera" aria-controls="hike-gallery" aria-expanded={galleryOpen}
-      aria-label={galleryOpen ? 'Take another photo with the Knight' : 'Take a photo with the Knight'}
+      aria-label={galleryOpen ? 'Take another photo with the Knight' : 'Click me! Reveal hike photos with the Knight'}
       aria-description="Drag sideways or use the left and right arrow keys to turn the Knight."
-      onPointerEnter={(event) => {
-        if (event.pointerType !== 'mouse') return
-        input.current.hovering = true
-        if (!galleryOpen && input.current.shotAt === -Infinity) hoverTimer.current = window.setTimeout(shoot, 700)
-      }}
-      onPointerLeave={() => { input.current.hovering = false; window.clearTimeout(hoverTimer.current) }}
+      onPointerEnter={(event) => { input.current.hovering = event.pointerType === 'mouse' }}
+      onPointerLeave={() => { input.current.hovering = false }}
       onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={finishDrag}
       onPointerCancel={finishDrag} onLostPointerCapture={finishDrag}
       onFocus={(event) => { input.current.focused = event.currentTarget.matches(':focus-visible') }}
@@ -93,7 +85,6 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
       onKeyDown={(event) => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
         event.preventDefault()
-        window.clearTimeout(hoverTimer.current)
         turnTo(input.current.facing + (event.key === 'ArrowLeft' ? -1 : 1))
       }}
       onClick={(event) => {
@@ -159,6 +150,7 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
           </g>
         </g>
       </svg>
+      {!galleryOpen && <span className="knight-speech" aria-hidden="true">click me!</span>}
     </button>
   )
 }
