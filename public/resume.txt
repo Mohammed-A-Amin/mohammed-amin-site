@@ -40,6 +40,9 @@ Lead Instructor, UC Berkeley Extended Reality Development DeCal, 2023 to 2025.
 Led and taught Berkeley's largest student-run XR development course, mentoring students from first exposure to shipping AR and VR applications.
 
 Selected Projects
+Worldblox, 2026.
+Co-developed a Python generator that turns map and elevation data into walkable Roblox worlds. Recreated UC Berkeley's campus, San Francisco's waterfront, and the streets around Gangnam Station in Seoul.
+
 Interactive Program Synthesis for Modeling Collaborative Physical Activities from Narrated Demonstrations, 2025.
 Co-authored research on learning collaborative physical tasks from narrated mixed-reality demonstrations by representing behavior as editable programs, enabling users to inspect and iteratively refine system logic.
 

@@ -101,6 +101,11 @@
   ],
   "projects": [
     {
+      "name": "Worldblox",
+      "url": "https://worldblox-cs180.vercel.app/",
+      "description": "Co-developed a Python generator that turns map and elevation data into walkable Roblox worlds, with reconstructions in Berkeley, San Francisco, and Seoul."
+    },
+    {
       "name": "Interactive Program Synthesis for Modeling Collaborative Physical Activities from Narrated Demonstrations",
       "url": "https://arxiv.org/abs/2509.24250",
       "description": "Co-authored research on learning collaborative physical tasks from narrated mixed-reality demonstrations by representing behavior as editable programs."

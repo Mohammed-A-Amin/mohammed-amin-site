@@ -2,6 +2,14 @@ import type { Project } from '../components/ProjectCard'
 
 const projects: Project[] = [
   {
+    title: 'Worldblox',
+    description: 'My CS180 team built a generator that turns maps and elevation data into walkable Roblox worlds. We used it to recreate UC Berkeley’s campus, San Francisco’s waterfront, and the streets around Gangnam Station in Seoul.',
+    year: '2026',
+    tags: ['Python', 'OpenStreetMap', 'LiDAR', 'Roblox Studio'],
+    link: 'https://worldblox-cs180.vercel.app/',
+    image: '/media/worldblox.webp'
+  },
+  {
     title: 'Interactive Program Synthesis for Modeling Collaborative Physical Activities from Narrated Demonstrations',
     description: 'Co-authored research on learning collaborative physical tasks from narrated mixed-reality demonstrations by representing behavior as editable programs, then enabling users to inspect and iteratively refine system logic.',
     year: '2025',
