@@ -13,7 +13,7 @@ Core Skills
 Software Engineering, Artificial Intelligence, AI Systems, Human-Computer Interaction, Mixed Reality, AR/VR, Research Prototyping, Full-Stack Development, Mobile Development, React, Redux, Java, AWS, DynamoDB, EventBridge, Lambda, Athena, S3, Step Functions, Go, GraphQL, Kubernetes, Docker, Svelte, Flask, Firebase, PyTorch, Stable Diffusion, Llama, LangChain, MongoDB, Swift, SwiftUI, RealityKit, ARKit, Unity, C#, WebSockets, Typesense, Meta Quest SDK.
 
 Experience
-Member of Technical Staff Intern, OpenAI, May 2026 to August 2026.
+Member of Technical Staff Intern, OpenAI, May 2026 to September 2026.
 
 Software Engineer Intern, Amazon Web Services, May 2025 to August 2025.
 Built middle-of-month support in the EC2 PRC Console, enabling late enterprise contract onboarding and reducing on-call load by 16%.

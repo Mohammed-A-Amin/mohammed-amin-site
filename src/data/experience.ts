@@ -16,7 +16,7 @@ const experience: ExperienceItem[] = [
     logo: '/logos/pace.svg'
   },
   {
-    period: 'May 2026 - August 2026',
+    period: 'May 2026 - September 2026',
     title: 'Member of Technical Staff Intern',
     organization: 'OpenAI',
     tags: [],
