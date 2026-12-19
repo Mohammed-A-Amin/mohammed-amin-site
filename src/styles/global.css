@@ -1439,7 +1439,7 @@ img {
 
   .portrait-stage {
     width: min(100%, 320px);
-    justify-self: start;
+    justify-self: center;
   }
 
   .about-title {

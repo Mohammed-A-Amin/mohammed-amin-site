@@ -26,7 +26,6 @@ export default function ProjectCard({ p }: { p: Project }) {
       <div className="card-body">
         <div className="card-meta-row">
           {p.year && <span className="eyebrow">{p.year}</span>}
-          {p.link && <span className="card-arrow" aria-hidden>↗</span>}
         </div>
         <h3>{p.title}</h3>
         <p className="project-description">{p.description}</p>
