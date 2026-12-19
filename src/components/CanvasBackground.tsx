@@ -19,14 +19,6 @@ type Constellation = {
   edges: Array<[number, number]>
 }
 
-type ActiveConstellation = {
-  constellation: Constellation
-  x: number
-  y: number
-  size: number
-  startedAt: number
-}
-
 const CONSTELLATION_INTERVAL = 10000
 const CONSTELLATION_DURATION = 5000
 
@@ -144,255 +136,212 @@ const constellations: Constellation[] = [
 
 const featuredConstellations = constellations.slice(0, 3)
 
-const randomBetween = (min: number, max: number) => min + Math.random() * (max - min)
-
-const setCanvasSize = (canvas: HTMLCanvasElement, context: CanvasRenderingContext2D, dpr: number) => {
-  const width = window.innerWidth
-  const height = window.innerHeight
-
-  canvas.width = Math.floor(width * dpr)
-  canvas.height = Math.floor(height * dpr)
-  canvas.style.width = `${width}px`
-  canvas.style.height = `${height}px`
-  context.setTransform(dpr, 0, 0, dpr, 0, 0)
+// Stable positions keep the sky from reshuffling on resize or navigation.
+function skyRandom(seed: number) {
+  return () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0
+    return seed / 4294967296
+  }
 }
 
-const drawBackground = (context: CanvasRenderingContext2D, theme: 'light' | 'dark') => {
-  const width = window.innerWidth
-  const height = window.innerHeight
-  const gradient = context.createRadialGradient(width * 0.5, -height * 0.15, 0, width * 0.5, 0, height * 1.15)
-
-  if (theme === 'dark') {
-    gradient.addColorStop(0, '#171717')
-    gradient.addColorStop(0.46, '#080808')
-    gradient.addColorStop(1, '#020202')
-  } else {
-    gradient.addColorStop(0, '#ffffff')
-    gradient.addColorStop(0.52, '#fbfbfb')
-    gradient.addColorStop(1, '#f3f3f3')
+function createStars(width: number, height: number) {
+  const random = skyRandom(49268)
+  const stars: Star[] = []
+  const count = Math.min(Math.round(width * height / 8600), 320)
+  for (let i = 0; i < count; i++) {
+    const magnitude = random() ** 3
+    stars.push({
+      x: 12 + random() * (width - 24),
+      y: random() * height,
+      size: 0.66 + 0.95 * magnitude,
+      alpha: 0.52 + 0.44 * random(),
+      phase: random() * Math.PI * 2,
+      speed: 0.00065 + 0.00085 * random()
+    })
   }
 
-  context.clearRect(0, 0, width, height)
-  context.fillStyle = gradient
-  context.fillRect(0, 0, width, height)
+  return stars
 }
 
-const drawMilkyWay = (context: CanvasRenderingContext2D, theme: 'light' | 'dark') => {
-  const width = window.innerWidth
-  const height = window.innerHeight
-  const isDark = theme === 'dark'
-  const bandAngle = -0.32
-  const centerX = width * 0.5
-  const centerY = height * 0.5
-  const dots = Math.min(Math.floor((width * height) / 740), 2600)
-
-  context.clearRect(0, 0, width, height)
-  context.save()
-  context.translate(centerX, centerY)
-  context.rotate(bandAngle)
-
-  const bandHeight = Math.min(height * 0.54, 520)
-  const bandGradient = context.createLinearGradient(0, -bandHeight / 2, 0, bandHeight / 2)
-  if (isDark) {
-    bandGradient.addColorStop(0, 'rgba(255, 255, 255, 0)')
-    bandGradient.addColorStop(0.28, 'rgba(255, 255, 255, 0.026)')
-    bandGradient.addColorStop(0.5, 'rgba(255, 255, 255, 0.072)')
-    bandGradient.addColorStop(0.72, 'rgba(255, 255, 255, 0.026)')
-    bandGradient.addColorStop(1, 'rgba(255, 255, 255, 0)')
-  } else {
-    bandGradient.addColorStop(0, 'rgba(0, 0, 0, 0)')
-    bandGradient.addColorStop(0.34, 'rgba(0, 0, 0, 0.012)')
-    bandGradient.addColorStop(0.5, 'rgba(0, 0, 0, 0.032)')
-    bandGradient.addColorStop(0.66, 'rgba(0, 0, 0, 0.012)')
-    bandGradient.addColorStop(1, 'rgba(0, 0, 0, 0)')
-  }
-
-  context.fillStyle = bandGradient
-  context.fillRect(-width * 0.9, -bandHeight / 2, width * 1.8, bandHeight)
-
-  for (let index = 0; index < dots; index += 1) {
-    const along = randomBetween(-width * 0.62, width * 0.62)
-    const spread = (Math.random() - 0.5) * height * randomBetween(0.05, 0.28)
-    const randomDrift = Math.random() < 0.14 ? randomBetween(-height * 0.34, height * 0.34) : 0
-    const x = along
-    const y = spread + randomDrift
-    const size = randomBetween(0.18, 0.64)
-    const alpha = isDark ? randomBetween(0.08, 0.34) : randomBetween(0.04, 0.16)
-
+function drawDistantStars(context: CanvasRenderingContext2D, width: number, height: number) {
+  const random = skyRandom(931)
+  context.fillStyle = '#fff'
+  const distantCount = Math.min(Math.round(width * height / 510), 6000)
+  for (let i = 0; i < distantCount; i++) {
+    const magnitude = random() ** 4
+    context.globalAlpha = 0.14 + 0.4 * magnitude
     context.beginPath()
-    context.arc(x, y, size, 0, Math.PI * 2)
-    context.fillStyle = isDark ? `rgba(255, 255, 255, ${alpha})` : `rgba(0, 0, 0, ${alpha})`
+    context.arc(random() * width, random() * height, 0.34 + 0.5 * magnitude, 0, Math.PI * 2)
     context.fill()
   }
-
-  context.restore()
 }
 
-const createStars = () => {
-  const count = Math.min(Math.floor((window.innerWidth * window.innerHeight) / 3300), 470)
-
-  return Array.from({ length: count }, () => ({
-    x: Math.random() * window.innerWidth,
-    y: Math.random() * window.innerHeight,
-    size: randomBetween(0.42, 1.18),
-    alpha: randomBetween(0.36, 0.9),
-    phase: randomBetween(0, Math.PI * 2),
-    speed: randomBetween(0.012, 0.032)
-  }))
-}
-
-const createConstellation = (constellation: Constellation): ActiveConstellation => {
-  const width = window.innerWidth
-  const height = window.innerHeight
-  const size = Math.min(randomBetween(210, 360), width * 0.48, height * 0.42)
-
-  return {
-    constellation,
-    x: randomBetween(width * 0.08, Math.max(width * 0.1, width - size - width * 0.08)),
-    y: randomBetween(height * 0.12, Math.max(height * 0.16, height - size - height * 0.22)),
-    size,
-    startedAt: performance.now()
-  }
-}
-
-const drawStar = (context: CanvasRenderingContext2D, star: Star, theme: 'light' | 'dark', frame: number) => {
-  const twinkle = 0.65 + Math.sin(star.phase + frame * star.speed) * 0.35
-  const alpha = star.alpha * twinkle * (theme === 'dark' ? 0.88 : 0.42)
-
-  context.beginPath()
-  context.arc(star.x, star.y, star.size, 0, Math.PI * 2)
-  context.fillStyle = theme === 'dark' ? `rgba(255, 255, 255, ${alpha})` : `rgba(0, 0, 0, ${alpha})`
-  context.fill()
-}
-
-const drawConstellation = (
+function drawStar(
   context: CanvasRenderingContext2D,
-  active: ActiveConstellation,
-  theme: 'light' | 'dark',
-  now: number
-) => {
-  const elapsed = now - active.startedAt
-  if (elapsed < 0 || elapsed > CONSTELLATION_DURATION) return
-
-  const fadeIn = Math.min(elapsed / 1100, 1)
-  const fadeOut = Math.min((CONSTELLATION_DURATION - elapsed) / 1400, 1)
-  const alpha = Math.max(0, Math.min(fadeIn, fadeOut))
-  const color = theme === 'dark' ? '255, 255, 255' : '0, 0, 0'
-  const points = active.constellation.points.map(([x, y]) => ({
-    x: active.x + x * active.size,
-    y: active.y + y * active.size
-  }))
-
+  halo: CanvasGradient,
+  x: number,
+  y: number,
+  size: number,
+  alpha: number
+) {
   context.save()
-  context.lineCap = 'round'
-  context.lineJoin = 'round'
-  context.shadowColor = `rgba(${color}, ${alpha * 0.3})`
-  context.shadowBlur = 12
-  context.strokeStyle = `rgba(${color}, ${alpha * (theme === 'dark' ? 0.34 : 0.16)})`
-  context.lineWidth = 1.1
-
-  active.constellation.edges.forEach(([from, to]) => {
-    const start = points[from]
-    const end = points[to]
+  context.translate(x, y)
+  context.scale(size, size)
+  context.globalAlpha = alpha
+  context.fillStyle = halo
+  context.fillRect(-8, -8, 16, 16)
+  context.fillStyle = '#fff'
+  if (size > 1.34) {
+    context.globalAlpha = alpha * Math.min(1, (size - 1.34) / 0.23)
     context.beginPath()
-    context.moveTo(start.x, start.y)
-    context.lineTo(end.x, end.y)
-    context.stroke()
-  })
-
-  points.forEach((point, index) => {
-    const isAnchor = index === 0 || index === points.length - 1 || index === Math.floor(points.length / 2)
-    const radius = isAnchor ? 2.1 : 1.35
-    const glow = isAnchor ? 0.72 : 0.48
-
-    context.beginPath()
-    context.arc(point.x, point.y, radius, 0, Math.PI * 2)
-    context.fillStyle = `rgba(${color}, ${alpha * glow})`
+    context.moveTo(0, -5)
+    context.quadraticCurveTo(0, 0, 3.5, 0)
+    context.quadraticCurveTo(0, 0, 0, 5)
+    context.quadraticCurveTo(0, 0, -3.5, 0)
+    context.quadraticCurveTo(0, 0, 0, -5)
     context.fill()
-
-    context.beginPath()
-    context.arc(point.x, point.y, radius * 3.2, 0, Math.PI * 2)
-    context.fillStyle = `rgba(${color}, ${alpha * 0.045})`
-    context.fill()
-  })
-
+    context.globalAlpha = alpha
+  }
+  context.beginPath()
+  context.arc(0, 0, 1, 0, Math.PI * 2)
+  context.fill()
   context.restore()
+}
+
+function placeConstellations(width: number, height: number) {
+  // The stacked portrait leaves two narrow strips of sky on either side.
+  const stacked = width <= 900
+  const margin = Math.max(14, (width - (width <= 560 ? 230 : 320)) / 2)
+  const size = stacked ? Math.min(margin, 164) : Math.min(width * 0.18, height * 0.28, 270)
+  const centers = stacked
+    ? [[margin / 2, 173], [width - margin / 2, 275], [margin / 2, 322]]
+    : [[width * 0.71, height * 0.73], [width * 0.19, height * 0.72], [width * 0.89, height * 0.46]]
+
+  return featuredConstellations.map(({ points, edges }, index) => {
+    const [centerX, centerY] = centers[index]
+    return {
+      edges,
+      points: points.map(([x, y]) => ({
+        x: centerX + (x - 0.5) * size,
+        y: centerY + (y - 0.5) * size
+      }))
+    }
+  })
+}
+
+function drawConstellations(
+  context: CanvasRenderingContext2D,
+  halo: CanvasGradient,
+  groups: ReturnType<typeof placeConstellations>,
+  elapsed: number
+) {
+  const cycle = CONSTELLATION_INTERVAL * groups.length
+  const time = (elapsed - 2500) % cycle
+  groups.forEach(({ points, edges }, index) => {
+    const age = time - index * CONSTELLATION_INTERVAL
+    const fade = Math.max(0, Math.min(1, age / 1400, (CONSTELLATION_DURATION - age) / 1700))
+
+    // The same stars stay in the sky as their connecting lines appear and recede.
+    if (fade > 0) {
+      context.beginPath()
+      for (const [from, to] of edges) {
+        context.moveTo(points[from].x, points[from].y)
+        context.lineTo(points[to].x, points[to].y)
+      }
+      context.strokeStyle = `rgba(255, 255, 255, ${0.26 * fade})`
+      context.lineWidth = 0.85
+      context.stroke()
+    }
+    points.forEach(({ x, y }, i) => {
+      const size = i % 2 === 0 ? 1.24 : 0.88
+      drawStar(context, halo, x, y, size + 0.24 * fade, 0.46 + 0.46 * fade)
+    })
+  })
 }
 
 export default function CanvasBackground({ theme }: CanvasBackgroundProps) {
-  const backgroundRef = useRef<HTMLCanvasElement | null>(null)
-  const milkyWayRef = useRef<HTMLCanvasElement | null>(null)
-  const starsRef = useRef<HTMLCanvasElement | null>(null)
+  const distantRef = useRef<HTMLCanvasElement>(null)
+  const starsRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    const backgroundCanvas = backgroundRef.current
-    const milkyWayCanvas = milkyWayRef.current
-    const starsCanvas = starsRef.current
-    if (!backgroundCanvas || !milkyWayCanvas || !starsCanvas) return
+    const distant = distantRef.current?.getContext('2d')
+    const context = starsRef.current?.getContext('2d')
+    if (!distant || !context) return
 
-    const backgroundContext = backgroundCanvas.getContext('2d')
-    const milkyWayContext = milkyWayCanvas.getContext('2d')
-    const starsContext = starsCanvas.getContext('2d')
-    if (!backgroundContext || !milkyWayContext || !starsContext) return
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const halo = context.createRadialGradient(0, 0, 0, 0, 0, 8)
+    halo.addColorStop(0, 'rgba(255,255,255,0.85)')
+    halo.addColorStop(0.2, 'rgba(235,240,255,0.19)')
+    halo.addColorStop(0.5, 'rgba(235,240,255,0.05)')
+    halo.addColorStop(1, 'rgba(235,240,255,0)')
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const start = performance.now()
+    let width = 0
+    let height = 0
+    let pixelRatio = 0
     let stars: Star[] = []
-    let activeConstellation: ActiveConstellation | null = null
-    let constellationIndex = 0
-    let lastConstellationAt = performance.now() - CONSTELLATION_INTERVAL + 2500
+    let groups: ReturnType<typeof placeConstellations> = []
     let frame = 0
-    let animationFrame = 0
+    let lastDraw = -Infinity
 
-    const resize = () => {
-      setCanvasSize(backgroundCanvas, backgroundContext, dpr)
-      setCanvasSize(milkyWayCanvas, milkyWayContext, dpr)
-      setCanvasSize(starsCanvas, starsContext, dpr)
-      drawBackground(backgroundContext, theme)
-      drawMilkyWay(milkyWayContext, theme)
-      stars = createStars()
+    const draw = (now: number) => {
+      const elapsed = motion.matches ? 0 : now - start
+      context.clearRect(0, 0, width, height)
+      for (const star of stars) {
+        const shimmer = 0.76 + 0.24 * Math.sin(star.phase + elapsed * star.speed)
+        drawStar(context, halo, star.x, star.y, star.size, star.alpha * shimmer)
+      }
+      drawConstellations(context, halo, groups, elapsed)
+      lastDraw = now
     }
 
-    const animate = () => {
-      frame += 1
-      starsContext.clearRect(0, 0, window.innerWidth, window.innerHeight)
+    const animate = (now: number) => {
+      if (now - lastDraw >= 1000 / 30 - 1) draw(now)
+      frame = window.requestAnimationFrame(animate)
+    }
 
-      stars.forEach((star) => drawStar(starsContext, star, theme, frame))
+    const updateMotion = () => {
+      window.cancelAnimationFrame(frame)
+      if (document.hidden) return
+      draw(performance.now())
+      if (!motion.matches) frame = window.requestAnimationFrame(animate)
+    }
 
-      if (!prefersReducedMotion) {
-        const now = performance.now()
-        if (!activeConstellation && now - lastConstellationAt >= CONSTELLATION_INTERVAL) {
-          activeConstellation = createConstellation(featuredConstellations[constellationIndex])
-          constellationIndex = (constellationIndex + 1) % featuredConstellations.length
-          lastConstellationAt = now
-        }
+    const resize = () => {
+      const { clientWidth, clientHeight } = context.canvas
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      if (width === clientWidth && height === clientHeight && pixelRatio === dpr) return
 
-        if (activeConstellation) {
-          drawConstellation(starsContext, activeConstellation, theme, now)
-          if (now - activeConstellation.startedAt > CONSTELLATION_DURATION) {
-            activeConstellation = null
-          }
-        }
+      width = clientWidth
+      height = clientHeight
+      pixelRatio = dpr
+      for (const layer of [distant, context]) {
+        layer.canvas.width = Math.round(width * dpr)
+        layer.canvas.height = Math.round(height * dpr)
+        layer.setTransform(dpr, 0, 0, dpr, 0, 0)
       }
-
-      animationFrame = window.requestAnimationFrame(animate)
+      drawDistantStars(distant, width, height)
+      stars = createStars(width, height)
+      groups = placeConstellations(width, height)
+      updateMotion()
     }
 
     resize()
-    animate()
     window.addEventListener('resize', resize)
-
+    motion.addEventListener('change', updateMotion)
+    document.addEventListener('visibilitychange', updateMotion)
     return () => {
-      window.cancelAnimationFrame(animationFrame)
+      window.cancelAnimationFrame(frame)
       window.removeEventListener('resize', resize)
+      motion.removeEventListener('change', updateMotion)
+      document.removeEventListener('visibilitychange', updateMotion)
     }
-  }, [theme])
+  }, [])
 
   return (
-    <div className="canvas-bg" aria-hidden>
-      <canvas className="background-canvas" ref={backgroundRef} />
-      <canvas className="milky-way-canvas" ref={milkyWayRef} />
-      <canvas className="stars-canvas" ref={starsRef} />
+    <div className="canvas-bg" data-theme={theme} aria-hidden>
+      <canvas ref={distantRef} />
+      <canvas ref={starsRef} />
     </div>
   )
 }

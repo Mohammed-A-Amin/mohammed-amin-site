@@ -115,8 +115,42 @@ img {
   position: fixed;
   inset: 0;
   z-index: 0;
+  height: 100lvh;
   pointer-events: none;
   overflow: hidden;
+  background: radial-gradient(ellipse 72% 65% at 50% -15%, #0e0e0e, #050505);
+}
+
+.canvas-bg[data-theme='light'] {
+  filter: invert(1);
+}
+
+.canvas-bg::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: max(65%, 450px);
+  width: 100%;
+  height: clamp(55vw, 120%, 100vw);
+  transform: translate(-50%, -50%);
+  background: url('../assets/milky-way.webp') center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.49;
+}
+
+/* Fade the sky only where the footer enters the viewport. */
+.app-shell::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  pointer-events: none;
+  height: 160px;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--bg) 85%, transparent) 100px,
+    var(--bg)
+  );
 }
 
 .canvas-bg canvas {
@@ -127,18 +161,20 @@ img {
   height: 100%;
 }
 
-.background-canvas {
-  z-index: 0;
+/* The shade follows the copy as it scrolls across the fixed sky. */
+:is(.about-content, .page-header, .experience-shell, .now-shell, .simple-page-shell) {
+  position: relative;
 }
 
-.milky-way-canvas {
-  z-index: 1;
-  opacity: 0.62;
-}
-
-.stars-canvas {
-  z-index: 2;
-  opacity: 1;
+:is(.about-content, .page-header, .experience-shell, .now-shell, .simple-page-shell)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bg);
+  box-shadow: 0 0 72px 36px var(--bg);
+  opacity: 0.82;
 }
 
 .header,
@@ -1384,6 +1420,12 @@ img {
 }
 
 @media (max-width: 900px) {
+  .canvas-bg::before {
+    width: max(100%, 640px);
+    height: max(640px, 100vw);
+    top: 310px;
+  }
+
   .container,
   .nav-wrap {
     width: min(100% - 28px, var(--container));
@@ -1457,6 +1499,14 @@ img {
 }
 
 @media (max-width: 560px) {
+  .canvas-bg::before {
+    top: 257px;
+  }
+
+  .app-shell::after {
+    height: 220px;
+  }
+
   body {
     font-size: 15px;
   }
