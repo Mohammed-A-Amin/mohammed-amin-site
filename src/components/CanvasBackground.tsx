@@ -296,6 +296,8 @@ export default function CanvasBackground({ theme }: CanvasBackgroundProps) {
     }
 
     const animate = (now: number) => {
+      // A frame can already be queued when the motion preference changes.
+      if (motion.matches || document.hidden) return
       if (now - lastDraw >= 1000 / 30 - 1) draw(now)
       frame = window.requestAnimationFrame(animate)
     }
