@@ -64,7 +64,7 @@ html {
 body {
   margin: 0;
   color: var(--text);
-  background: radial-gradient(ellipse 72% 65vh at 50% -15vh, #0e0e0e, var(--bg)) var(--bg);
+  background: var(--bg);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
