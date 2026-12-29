@@ -6,7 +6,6 @@ const CELL_SIZE = 8
 const COLUMNS = Math.ceil(WIDTH / CELL_SIZE)
 const REVEAL_DURATION = 880
 const FEATHER = 0.14
-const STAR_WINDOW = 0.085
 const CENTER = { x: 0.5, y: 0.44 }
 
 type Point = { x: number; y: number }
@@ -23,7 +22,7 @@ function timeTiles(origin: Point, height: number) {
     const distance = Math.hypot(x + CELL_SIZE / 2 - originX, y + CELL_SIZE / 2 - originY) / farthest
     const scatter = Math.sin((index + 1) * 91.37) * 7156.81
     const revealAt = 0.75 * distance + 0.11 * (scatter - Math.floor(scatter))
-    return { x, y, revealAt, sparkle: index * 97 % 191 < 5 }
+    return { x, y, revealAt }
   })
 }
 
@@ -31,7 +30,6 @@ function drawReveal(
   context: CanvasRenderingContext2D,
   image: HTMLImageElement,
   timedTiles: ReturnType<typeof timeTiles>,
-  stars: ReturnType<typeof timeTiles>,
   progress: number,
   positionY: number
 ) {
@@ -55,25 +53,6 @@ function drawReveal(
   context.globalAlpha = 1
   context.globalCompositeOperation = 'source-in'
   context.drawImage(image, (WIDTH - width) / 2, (frameHeight - height) * positionY / 100, width, height)
-  context.globalCompositeOperation = 'source-over'
-
-  context.fillStyle = '#e8efff'
-  for (const star of stars) {
-    const brightness = 1 - Math.abs(progress - star.revealAt - 0.045) / STAR_WINDOW
-    if (brightness <= 0) continue
-
-    const x = star.x + CELL_SIZE / 2
-    const y = star.y + CELL_SIZE / 2
-    context.globalAlpha = brightness * 0.16
-    context.beginPath()
-    context.arc(x, y, 4, 0, Math.PI * 2)
-    context.fill()
-    context.globalAlpha = brightness * 0.9
-    context.beginPath()
-    context.arc(x, y, 1.35, 0, Math.PI * 2)
-    context.fill()
-  }
-
   context.restore()
 }
 
@@ -126,7 +105,6 @@ export default function useStarReveal(sessionKey: string, positionY = 50) {
     }
 
     let timedTiles: ReturnType<typeof timeTiles> = []
-    let stars: typeof timedTiles = []
     const startedAt = performance.now()
 
     const animate = (now: number) => {
@@ -147,11 +125,10 @@ export default function useStarReveal(sessionKey: string, positionY = 50) {
         const scale = pixelWidth / WIDTH
         context.setTransform(scale, 0, 0, scale, 0, 0)
         timedTiles = timeTiles(reveal, pixelHeight / scale)
-        stars = timedTiles.filter((tile) => tile.sparkle)
       }
 
       const progress = 1 - Math.pow(1 - elapsed, 1.35)
-      drawReveal(context, image, timedTiles, stars, progress, positionY)
+      drawReveal(context, image, timedTiles, progress, positionY)
       frame = window.requestAnimationFrame(animate)
     }
 

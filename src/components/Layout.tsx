@@ -1,8 +1,6 @@
-import { Suspense, lazy, useEffect } from 'react'
+import { useEffect } from 'react'
 import { Github, GraduationCap, Instagram, Linkedin } from 'lucide-react'
 import Nav from './Nav'
-
-const CanvasBackground = lazy(() => import('./CanvasBackground'))
 
 const socialLinks = [
   {
@@ -36,9 +34,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="app-shell">
-      <Suspense fallback={null}>
-        <CanvasBackground theme="dark" />
-      </Suspense>
       <header className="header">
         <Nav />
       </header>
