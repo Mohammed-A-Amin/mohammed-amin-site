@@ -564,6 +564,7 @@ img {
 }
 
 .hike-camera {
+  position: relative;
   /* Keep the Knight at the footer with the gallery next in keyboard order. */
   order: 1;
   margin: auto auto 0;
@@ -580,6 +581,17 @@ img {
   touch-action: pan-y;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+.hike-camera::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 74%;
+  width: 126%;
+  aspect-ratio: 540 / 648;
+  background: url('../assets/dirtmouth/lamppost.svg') center / contain no-repeat;
+  pointer-events: none;
 }
 
 .hike-camera:active {

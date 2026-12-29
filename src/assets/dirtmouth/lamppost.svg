@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-144 -72 540 648">
+  <defs>
+    <linearGradient id="pole">
+      <stop stop-color="#0a0c1c"/><stop offset=".31" stop-color="#40465a"/>
+      <stop offset=".77" stop-color="#6b758a"/><stop offset=".92" stop-color="#667597"/><stop offset="1" stop-color="#232542"/>
+    </linearGradient>
+    <linearGradient id="iron" x2="0" y2="1">
+      <stop stop-color="#586277"/><stop offset=".58" stop-color="#495369"/><stop offset="1" stop-color="#8e9fbd"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx=".5" cy=".25" r=".8">
+      <stop stop-color="white"/><stop offset=".57" stop-color="#eefaff"/><stop offset="1" stop-color="#aecefc"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#f1f8ff" stop-opacity=".92"/>
+      <stop offset=".1" stop-color="#daeaff" stop-opacity=".65"/>
+      <stop offset=".27" stop-color="#aecaff" stop-opacity=".24"/>
+      <stop offset=".62" stop-color="#8ba7df" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#8ba7df" stop-opacity="0"/>
+    </radialGradient>
+    <g id="coil" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 104L0 52C0 -6 91 -9 92 54C92 108 19 105 19 61
+       C19 22 70 20 70 53C70 81 35 83 35 61C35 45 54 43 54 55C54 64 44 63 45 57
+       M119 82C119 27 77 6 53 8M78 21C85 32 78 50 69 52M59 67C87 70 90 48 87 34
+       M40 71C50 80 36 95 17 86Q2 80 0 63M22 49Q10 43 7 31" stroke="url(#iron)" stroke-width="5"/>
+      <path d="M1 51L19 58M12 22L33 36M25 13L40 31M41 8L51 29M59 8L61 34M73 14L68 42
+        M28 39Q25 53 37 54M21 56L35 60M24 72L36 67M33 85L42 72M45 93L48 75
+        M60 94L56 73M75 88L64 69M87 75L71 64M91 62L77 60M18 64L2 61
+        M14 82L23 74M9 77L19 68M32 50L45 53M41 41L47 48M56 45L54 49" stroke="#566074" stroke-width="3"/>
+      <path d="M-2 59Q-2 16 31 9M35 88Q72 106 89 70M96 26Q114 42 116 60" stroke="#727fa8" stroke-width="1.6"/>
+      <path d="M-8 98H8L6 106H-5Z" stroke="#131627" stroke-width="2" fill="url(#pole)"/>
+      <path d="M119 65V82M119 80Q117 98 102 109Q119 114 136 109Q120 96 119 80" fill="#29304b" stroke="#272d48" stroke-width="3"/>
+      <circle cx="119" cy="81" r="6" stroke="#23294a" stroke-width="3"/>
+      <path d="M106 108L110 121Q119 137 129 121L133 108Z" fill="url(#pearl)" stroke="#b7d9ff" stroke-width="1.6"/>
+      <path d="M103 111Q119 104 135 111M110 101Q118 94 128 100" stroke="#99afd3" stroke-width="2"/>
+      <ellipse cx="119" cy="109" rx="16" ry="3.5" fill="white"/>
+      <path d="M115 128L119 136L123 128" fill="#c0d6fb"/>
+    </g>
+  </defs>
+  <path d="M121 567L122 59H130L131 567Z" fill="url(#pole)" stroke="#12152c" stroke-width="1.4"/>
+  <use href="#coil" x="126"/>
+  <use href="#coil" transform="translate(126 109) scale(-.92 .92)"/>
+  <path d="M122 326V428M128 265V495" stroke="#8188ac" stroke-width="1" opacity=".66"/>
+  <path d="M116 498Q126 494 136 498L131 512L134 527L133 540L142 558V568H110V558L119 540L118 527L121 512Z"
+    stroke="#090d23" stroke-width="2" fill="url(#pole)"/>
+  <g stroke="#11152b" stroke-width="3" stroke-linecap="round">
+    <path d="M118 502H134M119 511H133M115 529Q119 520 128 520Q132 522 136 529M114 542Q117 531 126 531T138 542M111 556Q116 543 126 543T141 556" fill="url(#pole)"/>
+    <path d="M107 567Q108 563 126 562T145 567L148 575H104Z" fill="url(#iron)"/>
+  </g>
+  <path d="M116 498H135M119 526L126 521M120 537L126 533M116 552L126 546M110 566L142 565" fill="none" stroke="#acbedf" stroke-width="1.5"/>
+  <circle cx="245" cy="117" r="167" fill="url(#glow)"/>
+  <circle cx="16.5" cy="216" r="152" fill="url(#glow)"/>
+</svg>
