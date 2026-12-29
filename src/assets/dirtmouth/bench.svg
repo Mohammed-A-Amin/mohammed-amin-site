@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
+  <defs>
+    <linearGradient id="iron" x2="0" y2="1">
+      <stop stop-color="#96a1b4"/><stop offset=".25" stop-color="#596477"/>
+      <stop offset=".72" stop-color="#495364"/><stop offset="1" stop-color="#69778a"/>
+    </linearGradient>
+    <g id="scroll" fill="none" stroke="url(#iron)" stroke-width="3.8" stroke-linecap="round">
+      <path d="M0 3C1 17 10 19 18 26S31 34 31 42C31 51 18 50 20 42Q21 39 24 40
+               M55 3C50 24 37 19 36 31Q35 38 44 39C52 39 52 30 47 30Q43 30 44 34
+               M3 48C5 28 12 31 15 28C21 22 16 17 11 18
+               M22 2C4 13 27 23 26 12Q25 9 22 11
+               M35 2C47 9 42 18 35 16C30 15 31 10 34 10
+               M15 6Q31 -1 37 6M14 50Q6 43 11 37Q15 33 20 38
+               M27 27Q30 22 33 27L30 32Z"/>
+      <path d="M30 19L34 25L30 31L26 25Z" fill="#8891a0" stroke-width="2"/>
+    </g>
+    <g id="side">
+      <g fill="url(#iron)" stroke="#394050" stroke-width="1.3">
+        <path d="M10 53Q12 34 9 12L6 8Q7 2 14 3L20 5L17 12L17 51Z"/>
+        <path d="M12 57Q20 82 13 92L7 94L7 98H20Q21 87 19 74Q20 64 32 60L32 57Z"/>
+        <path d="M5 97Q1 96 5 93Q9 91 6 72Q3 51 19 52L43 55Q24 55 15 61Q10 63 11 75L11 97Z"/>
+      </g>
+      <path d="M8 71Q6 55 20 55M13 10L14 45M15 74L16 83" stroke="#b7c0ce" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="half">
+      <use href="#scroll" x="12" y="3"/>
+      <use href="#scroll" transform="translate(122 3) scale(-1 1)"/>
+      <use href="#side"/>
+    </g>
+  </defs>
+  <use href="#half"/>
+  <use href="#half" transform="translate(200 0) scale(-1 1)"/>
+  <path d="M11 4Q96 2 188 4M12 52H188" fill="none" stroke="#394050" stroke-width="5" stroke-linecap="round"/>
+  <path d="M10 54H190L185 61H15Z" fill="#495369" stroke="#394050" stroke-width="2"/>
+  <path d="M15 53H184M22 56H177M13 2H186" stroke="#afb9c7" stroke-width="1.3"/>
+  <path fill="#535d71" d="M4 95H20V99H4ZM180 95H196V99H180Z"/>
+</svg>

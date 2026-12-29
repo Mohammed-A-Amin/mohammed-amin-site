@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
-import { animateKnight, SHOT_MS, SHUTTER_MS } from './knightMotion'
+import { animateKnight, REVEAL_MS, SHOT_MS } from './knightMotion'
 import { poseAt, turns } from './knightPoses'
 
 type CameraProps = { galleryOpen: boolean; onCapture: () => void }
@@ -39,9 +39,13 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
     const now = performance.now()
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (!reducedMotion && now - input.current.shotAt < SHOT_MS) return
+    turnTo(0)
+    if (reducedMotion) {
+      onCapture()
+      return
+    }
     input.current.shotAt = now
-    if (reducedMotion) onCapture()
-    else shutterTimer.current = window.setTimeout(onCapture, SHUTTER_MS)
+    shutterTimer.current = window.setTimeout(onCapture, REVEAL_MS)
   }
 
   function startDrag(event: PointerEvent<HTMLButtonElement>) {
@@ -74,7 +78,7 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
   return (
     <button
       ref={button} type="button" className="hike-camera" aria-controls="hike-gallery" aria-expanded={galleryOpen}
-      aria-label={galleryOpen ? 'Take another photo with the Knight' : 'Click me! Reveal hike photos with the Knight'}
+      aria-label={galleryOpen ? 'Inspect the Knight and feature the next hiking photo' : 'Inspect the Knight and reveal hiking photos'}
       aria-description="Drag sideways or use the left and right arrow keys to turn the Knight."
       onPointerEnter={(event) => { input.current.hovering = event.pointerType === 'mouse' }}
       onPointerLeave={() => { input.current.hovering = false }}
@@ -92,6 +96,7 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
         suppressClick.current = false
       }}
     >
+      <span className="knight-speech" aria-hidden="true">Inspect</span>
       <svg ref={svg} className="knight-puppet" viewBox="-28 -22 224 345" aria-hidden focusable="false" data-facing={facing}>
         <defs>
           <mask id="knight-silhouette" maskUnits="userSpaceOnUse" x="0" y="0" width={pose.width} height="300">
@@ -110,7 +115,12 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
           <clipPath id="knight-eyes">
             {pose.eyes.map(([x,y,rx,ry]) => <ellipse key={x} cx={x} cy={y} rx={rx} ry={ry} />)}
           </clipPath>
-          <g id="knight-equipment">
+          <radialGradient id="camera-light">
+            <stop stopColor="white" />
+            <stop offset=".34" stopColor="#e3f2ff" stopOpacity=".8" />
+            <stop offset="1" stopColor="#bddfff" stopOpacity="0" />
+          </radialGradient>
+          <g id="knight-equipment" data-joint="equipment" opacity="0">
             <g fill="none" stroke="#171820" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
               <path data-joint="leftArm" /><path data-joint="rightArm" />
             </g>
@@ -127,8 +137,7 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
               <circle cx="10" cy="0" r="8.5" fill="#253646" /><circle cx="7.5" cy="-3" r="2.4" fill="#d6eeea" />
               <ellipse cx="-32" cy="3" rx="5.5" ry="7" fill="#22232d" stroke="#151720" strokeWidth="2" />
               <ellipse cx="32" cy="3" rx="5.5" ry="7" fill="#22232d" stroke="#151720" strokeWidth="2" />
-              <path data-joint="flash" opacity="0" transform="translate(-20 -9)"
-                d="M0 -21L3 -4L18 0L3 3L0 19L-3 3L-18 0L-3 -3Z" fill="#fff1c9" />
+              <circle data-joint="flash" opacity="0" cx="-20" cy="-9" r="170" fill="url(#camera-light)" />
             </g>
           </g>
         </defs>
@@ -150,15 +159,6 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
           </g>
         </g>
       </svg>
-      {!galleryOpen && (
-        <span className="knight-speech" aria-hidden="true">
-          {Array.from('Click Me!', (letter, index) => (
-            <span key={index} style={{ animationDelay: `calc(var(--speech-delay) + ${200 + index * 85}ms)` }}>
-              {letter}
-            </span>
-          ))}
-        </span>
-      )}
     </button>
   )
 }

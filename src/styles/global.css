@@ -564,17 +564,18 @@ img {
 }
 
 .hike-camera {
-  position: relative;
   /* Keep the Knight at the footer with the gallery next in keyboard order. */
   order: 1;
   margin: auto auto 0;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   overflow: visible;
-  width: clamp(68px, 6vw, 82px);
+  width: clamp(108px, min(13.5vw, 16.3svh), 158px);
   padding: 0;
   border: 0;
   border-radius: var(--radius-sm);
-  background: transparent;
+  background: url('../assets/dirtmouth/bench.svg') center bottom / 100% auto no-repeat;
   cursor: pointer;
   touch-action: pan-y;
   user-select: none;
@@ -594,48 +595,53 @@ img {
 
 .knight-puppet {
   display: block;
-  width: 100%;
+  width: 60%;
   aspect-ratio: 224 / 345;
+  overflow: visible;
   pointer-events: none;
-  filter: drop-shadow(0 1px 1px rgb(18 18 27 / 75%));
+  filter: contrast(1.15) drop-shadow(0 0 1px #b0bad0a6);
 }
 
 .knight-speech {
-  position: absolute;
-  left: 83%;
-  bottom: 58%;
-  width: max-content;
-  padding: 16px max(15px, 0.76em) 20px;
+  padding: .25em .5em .6em;
   color: #fff;
-  background: url('/media/hikes/speech-bubble.svg') center / 100% 100% no-repeat;
-  font: 600 0.8125rem/1 'Cinzel', Georgia, serif;
-  letter-spacing: 0.005em;
-  white-space: pre;
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 55%));
-  transform-origin: 12% 90%;
+  font: 600 clamp(14px, 1.18vw, 17px)/1.1 'Cinzel', Georgia, serif;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.knight-speech::before,
+.knight-speech::after {
+  content: '';
+  display: block;
+  height: 1em;
+  margin-inline: -.75em;
+  background: url('../assets/dirtmouth/filigree.svg') center / contain no-repeat;
+}
+
+.knight-speech::before {
+  transform: rotate(180deg);
+  margin-bottom: .18em;
+}
+
+.knight-speech::after {
+  margin-top: .15em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .knight-speech {
-    --speech-delay: 1.5s;
-    animation: knight-speak 300ms var(--speech-delay) backwards;
+    animation: knight-inspect 550ms 1.6s ease-out backwards;
+    transition: translate 320ms ease;
   }
 
-  .knight-speech > span {
-    display: inline-block;
-    animation: knight-letter 140ms ease-out backwards;
+  .hike-camera:is(:hover, :focus-visible) .knight-speech {
+    animation-delay: -2s;
+    translate: 0 -4px;
   }
 }
 
-@keyframes knight-speak {
-  from { visibility: hidden; opacity: 0; transform: scale(0.55) translateY(5px); }
-  65% { opacity: 1; transform: scale(1.045); }
-  to { visibility: visible; transform: scale(1); }
-}
-
-@keyframes knight-letter {
-  from { opacity: 0; transform: translateY(0.18em); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes knight-inspect {
+  from { opacity: 0; translate: 0 7px; }
 }
 
 @media (forced-colors: active) {
