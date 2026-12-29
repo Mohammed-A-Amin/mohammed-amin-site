@@ -88,7 +88,6 @@ export default function Home() {
         <div className="about-layout">
           <div className="portrait-stage">
             <Portrait />
-            <KnightCamera galleryOpen={selectedHike >= 0} onCapture={takePhoto} />
           </div>
           <div className="about-content">
             <h1 className="about-title">
@@ -107,9 +106,10 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <HikePhotos selected={selectedHike} onSelect={setSelectedHike} />
         </div>
       </div>
+      <KnightCamera galleryOpen={selectedHike >= 0} onCapture={takePhoto} />
+      <HikePhotos selected={selectedHike} onSelect={setSelectedHike} />
     </section>
   )
 }

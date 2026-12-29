@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 
@@ -38,10 +38,17 @@ export const hikePhotos = [
 type GalleryProps = { selected: number; onSelect: (index: number) => void }
 
 export default function HikePhotos({ selected, onSelect }: GalleryProps) {
+  const gallery = useRef<HTMLElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const [viewing, setViewing] = useState(false)
   const reducedMotion = useReducedMotion()
   const photo = hikePhotos[selected]
+  const expanded = Boolean(photo)
+
+  useEffect(() => {
+    if (expanded) gallery.current?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'nearest' })
+  }, [expanded, reducedMotion])
+
   const order = hikePhotos.map((_, i) => i)
   if (photo) {
     order[0] = selected
@@ -58,7 +65,7 @@ export default function HikePhotos({ selected, onSelect }: GalleryProps) {
   }
 
   return (
-    <section id="hike-gallery" className="hike-gallery" aria-label="Hike photographs" hidden={!photo}>
+    <section ref={gallery} id="hike-gallery" className="hike-gallery" aria-label="Hike photographs" hidden={!expanded}>
       {photo && (
         <div className="hike-mosaic">
           {order.map((index, slot) => {
