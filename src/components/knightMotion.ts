@@ -29,7 +29,7 @@ function armPath(sx: number, sy: number, gx: number, gy: number, side: number) {
   const dx = gx - sx
   const dy = gy - sy
   const span = Math.max(0.1, Math.hypot(dx, dy))
-  const bend = side * Math.sqrt(Math.max(0, 29 * 29 - span * span / 4))
+  const bend = side * Math.sqrt(Math.max(0, 20 * 20 - span * span / 4))
   const elbowX = (sx + gx) / 2 - dy / span * bend
   const elbowY = (sy + gy) / 2 + dx / span * bend
   return `M ${sx} ${sy} L ${elbowX} ${elbowY} L ${gx} ${gy}`
@@ -90,15 +90,15 @@ export function animateKnight(svg: SVGSVGElement, button: HTMLButtonElement, inp
     const lag = lookX - trailingX
     const dragTilt = still ? 0 : input.twist * 5 * direction
 
-    transform('body', `translate(${lookX * 2} ${28 * stand + dip * 6 - jump * 42}) rotate(${lookX * 2 - jump * 3 + dragTilt} 84 235)`)
-    transform('cape', `translate(85 159) skewX(${swing * 1.5 - lag * 8 + jump * 4}) scale(${0.68 + 0.32 * stand} ${0.69 + 0.31 * stand + breath * 0.012}) translate(-85 -159)`)
-    const feet = -28 * (1 - stand)
-    transform('leftFoot', `translate(0 ${feet}) rotate(${swing * 7 + lag * 8 + jump * 24} 76 248)`)
-    transform('rightFoot', `translate(0 ${feet}) rotate(${-swing * 7 + lag * 7 - jump * 17} 110 249)`)
+    // Move from the seat to the ground in sheet coordinates, keeping the silhouette fixed.
+    transform('body', `translate(${lookX * 2} ${56 * stand + dip * 6 - jump * 52}) rotate(${lookX * 2 - jump * 3 + dragTilt} 84 235)`)
+    transform('cape', `translate(85 159) skewX(${swing * 1.5 - lag * 8 + jump * 4}) scale(0.68 0.69) translate(-85 -159)`)
+    transform('leftFoot', `translate(0 -28) rotate(${swing * 7 + lag * 8 + jump * 24} 76 248)`)
+    transform('rightFoot', `translate(0 -28) rotate(${-swing * 7 + lag * 7 - jump * 17} 110 249)`)
 
     const headTilt = lookX * 5 - attention * 2 + dip * 4 - jump * 3
-    const headY = 157 + lookY * 3 - lift * 5 - attention * 5 + resting * (3 + breath)
-    transform('head', `translate(${84 + lookX * 4} ${headY}) rotate(${headTilt}) scale(${1 - Math.abs(lookX) * 0.055} ${1 - Math.abs(lookY) * 0.025}) translate(-84 -153)`)
+    const headY = 159 + lookY * 2 - attention * 2 + resting * breath
+    transform('head', `translate(${84 + lookX * 4} ${headY}) rotate(${headTilt}) translate(-84 -153)`)
     transform('gaze', `translate(${lookX * 4} ${lookY * 2.2})`)
     const shutterBlink = Math.max(0, 1 - Math.abs(elapsed - SHUTTER_MS) / 95)
     transform('lids', `translate(0 ${pose.eyeLine}) scale(1 ${1 - 0.93 * shutterBlink}) translate(0 ${-pose.eyeLine})`)
@@ -117,7 +117,7 @@ export function animateKnight(svg: SVGSVGElement, button: HTMLButtonElement, inp
       const gripX = cx + side * 32 * width * Math.cos(radians) - 3 * Math.sin(radians)
       const gripY = cy + side * 32 * width * Math.sin(radians) + 3 * Math.cos(radians)
       const left = side < 0
-      const shoulder = left ? pose.cameraX - 39 : Math.min(128, pose.cameraX + 34)
+      const shoulder = left ? pose.cameraX - 27 : Math.min(114, pose.cameraX + 24)
       parts[left ? 'leftArm' : 'rightArm'].setAttribute('d', armPath(shoulder, 171, gripX, gripY, -side))
     }
     transform('camera', `translate(${cx} ${cy}) rotate(${angle}) scale(${width} 1)`)
