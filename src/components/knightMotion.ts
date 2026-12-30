@@ -75,29 +75,31 @@ export function animateKnight(svg: SVGSVGElement, button: HTMLButtonElement, inp
     attention = still ? 0 : attention + (wantsAttention - attention) * (1 - Math.exp(-delta / 140))
 
     // Measure the hop in the turnaround sheet's coordinates, with the seat at y=235.
-    const elapsed = still ? Infinity : now - input.shotAt
+    // Hold the character poses on twos, but let the light and pointer tracking run smoothly.
+    const elapsed = still ? Infinity : Math.max(0, now - input.shotAt)
+    const frameDuration = 1000 / 12
+    const poseTime = Math.floor(elapsed / frameDuration) * frameDuration
     const shotWeight = smooth((SHOT_MS - elapsed) / RETURN_MS)
-    const stand = smooth((elapsed - 70) / 320) * shotWeight
-    const lift = smooth((elapsed - 280) / 270) * shotWeight ** 3
-    const jump = Math.sin(Math.PI * stand)
-    const dip = Math.sin(Math.PI * unit(elapsed / 125))
-    const float = still ? 0 : Math.sin(now / 640)
-    const swing = still ? 0 : Math.sin(now / 420)
+    const stand = smooth((poseTime - 90) / 250) * smooth((SHOT_MS - poseTime - 105) / 310)
+    const lift = smooth((poseTime - 280) / 220) * shotWeight ** 3
+    const jump = 4 * stand * (1 - stand)
+    const dip = Math.sin(Math.PI * unit(poseTime / 165)) + 0.65 * Math.sin(Math.PI * unit((poseTime - 1050) / 160))
+    const float = still ? 0 : Math.sin(now / 890)
+    const swing = still ? 0 : Math.sin(now / 570) * 0.32 + jump
     const lag = lookX - trailingX
     const dragTilt = still ? 0 : input.twist * 5 * direction
 
     transform('body', `translate(${lookX * 2} ${28 * stand + dip * 6 - jump * 42}) rotate(${lookX * 2 - jump * 3 + dragTilt} 84 235)`)
-    transform('cape', `translate(85 159) skewX(${swing * 1.5 - lag * 8 + jump * 4}) scale(1 ${0.74 + 0.26 * stand + float * 0.01}) translate(-85 -159)`)
+    transform('cape', `translate(85 159) skewX(${swing * 1.5 - lag * 8 + jump * 4}) scale(${0.76 + 0.24 * stand} ${0.69 + 0.31 * stand + float * 0.008}) translate(-85 -159)`)
     const feet = -28 * (1 - stand)
     transform('leftFoot', `translate(0 ${feet}) rotate(${swing * 7 + lag * 8 + jump * 24} 76 248)`)
     transform('rightFoot', `translate(0 ${feet}) rotate(${-swing * 7 + lag * 7 - jump * 17} 110 249)`)
 
-    const headTilt = lookX * 8 - attention * 3 + float * 1.4 + dip * 4 - jump * 3
-    transform('head', `translate(${84 + lookX * 6} ${153 + lookY * 3 - lift * 2 - attention * 6 + float * 1.6}) rotate(${headTilt}) scale(${1 - Math.abs(lookX) * 0.055} ${1 - Math.abs(lookY) * 0.025}) translate(-84 -153)`)
+    const headTilt = lookX * 5 - attention * 2 + float * 0.4 + dip * 4 - jump * 3
+    transform('head', `translate(${84 + lookX * 4} ${157 + lookY * 3 - lift * 5 - attention * 5 + float * 1.3}) rotate(${headTilt}) scale(${1 - Math.abs(lookX) * 0.055} ${1 - Math.abs(lookY) * 0.025}) translate(-84 -153)`)
     transform('gaze', `translate(${lookX * 4} ${lookY * 2.2})`)
-    const blink = still ? 0 : Math.max(0, 1 - Math.abs(now % 4100 - 2880) / 90)
     const shutterBlink = Math.max(0, 1 - Math.abs(elapsed - SHUTTER_MS) / 95)
-    transform('lids', `translate(0 ${pose.eyeLine}) scale(1 ${1 - 0.93 * Math.max(blink, shutterBlink)}) translate(0 ${-pose.eyeLine})`)
+    transform('lids', `translate(0 ${pose.eyeLine}) scale(1 ${1 - 0.93 * shutterBlink}) translate(0 ${-pose.eyeLine})`)
 
     const camera = smooth((elapsed - 165) / 130) * shotWeight ** 2
     parts.equipment.setAttribute('opacity', String(camera))

@@ -108,7 +108,9 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <KnightCamera galleryOpen={selectedHike >= 0} onCapture={takePhoto} />
+      <div className="knight-rest">
+        <KnightCamera galleryOpen={selectedHike >= 0} onCapture={takePhoto} />
+      </div>
       <HikePhotos selected={selectedHike} onSelect={setSelectedHike} />
     </section>
   )

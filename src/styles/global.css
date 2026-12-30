@@ -563,16 +563,24 @@ img {
   min-width: 0;
 }
 
-.hike-camera {
+.knight-rest {
+  --lamp-height: clamp(186px, 100svh - 575px, 420px);
   position: relative;
   /* Keep the Knight at the footer with the gallery next in keyboard order. */
   order: 1;
   margin: auto auto 0;
+  display: grid;
+  align-items: end;
+  min-height: var(--lamp-height);
+  width: clamp(108px, min(13.5vw, 16.3svh), 158px);
+}
+
+.hike-camera {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  overflow: visible;
-  width: clamp(108px, min(13.5vw, 16.3svh), 158px);
+  width: 100%;
   padding: 0;
   border: 0;
   border-radius: var(--radius-sm);
@@ -583,15 +591,33 @@ img {
   -webkit-tap-highlight-color: transparent;
 }
 
-.hike-camera::before {
+.knight-rest::before,
+.knight-rest::after {
   content: '';
   position: absolute;
   bottom: 0;
-  right: 74%;
-  width: 126%;
-  aspect-ratio: 540 / 648;
-  background: url('../assets/dirtmouth/lamppost.svg') center / contain no-repeat;
+  left: -34%;
+  height: calc(var(--lamp-height) * 1.1);
+  aspect-ratio: 690 / 820;
+  transform: translate(-45.65%, 5.1%);
   pointer-events: none;
+}
+
+.knight-rest::before {
+  background: url('../assets/dirtmouth/dirtmouth.png') center / contain no-repeat;
+  mask: url('../assets/dirtmouth/lamppost.svg') center / contain no-repeat;
+}
+
+.knight-rest::after {
+  background:
+    radial-gradient(circle at 62.5% 23%, #ebfaffad, #aedcff2b 6%, transparent 16%),
+    radial-gradient(circle at 27.7% 39.7%, #edf2ffab, #b2b8ff26 6%, transparent 15%);
+}
+
+@media (max-width: 900px) {
+  .knight-rest {
+    --lamp-height: clamp(215px, 61vw, 315px);
+  }
 }
 
 .hike-camera:active {
@@ -615,6 +641,7 @@ img {
 }
 
 .knight-speech {
+  position: relative;
   padding: .25em .5em .6em;
   color: #fff;
   font: 600 clamp(14px, 1.18vw, 17px)/1.1 'Cinzel', Georgia, serif;
@@ -641,6 +668,10 @@ img {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .knight-rest::after {
+    animation: lamp-glow 5.8s ease-in-out infinite;
+  }
+
   .knight-speech {
     animation: knight-inspect 550ms 1.6s ease-out backwards;
     transition: translate 320ms ease;
@@ -652,8 +683,17 @@ img {
   }
 }
 
+@keyframes lamp-glow {
+  0%, 100% { opacity: .4; }
+  26% { opacity: .74; }
+  33% { opacity: .54; }
+  42% { opacity: .68; }
+  76% { opacity: .32; }
+}
+
 @keyframes knight-inspect {
-  from { opacity: 0; translate: 0 7px; }
+  from { opacity: 0; clip-path: inset(0 50%); translate: 0 5px; }
+  to { opacity: 1; clip-path: inset(0 -20%); translate: 0; }
 }
 
 @media (forced-colors: active) {

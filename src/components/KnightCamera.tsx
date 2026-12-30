@@ -45,7 +45,8 @@ export default function KnightCamera({ galleryOpen, onCapture }: CameraProps) {
       return
     }
     input.current.shotAt = now
-    shutterTimer.current = window.setTimeout(onCapture, REVEAL_MS)
+    // Expanding the grid moves the bench. Finish the landing first on the initial shot.
+    shutterTimer.current = window.setTimeout(onCapture, galleryOpen ? REVEAL_MS : SHOT_MS)
   }
 
   function startDrag(event: PointerEvent<HTMLButtonElement>) {
