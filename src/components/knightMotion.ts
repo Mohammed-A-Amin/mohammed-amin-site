@@ -84,19 +84,21 @@ export function animateKnight(svg: SVGSVGElement, button: HTMLButtonElement, inp
     const lift = smooth((poseTime - 280) / 220) * shotWeight ** 3
     const jump = 4 * stand * (1 - stand)
     const dip = Math.sin(Math.PI * unit(poseTime / 165)) + 0.65 * Math.sin(Math.PI * unit((poseTime - 1050) / 160))
-    const float = still ? 0 : Math.sin(now / 890)
-    const swing = still ? 0 : Math.sin(now / 570) * 0.32 + jump
+    const resting = (1 - stand) * (1 - attention)
+    const breath = still ? 0 : Math.sin(Math.floor(now / frameDuration) * frameDuration / 890)
+    const swing = jump + breath * 0.14 * attention
     const lag = lookX - trailingX
     const dragTilt = still ? 0 : input.twist * 5 * direction
 
     transform('body', `translate(${lookX * 2} ${28 * stand + dip * 6 - jump * 42}) rotate(${lookX * 2 - jump * 3 + dragTilt} 84 235)`)
-    transform('cape', `translate(85 159) skewX(${swing * 1.5 - lag * 8 + jump * 4}) scale(${0.76 + 0.24 * stand} ${0.69 + 0.31 * stand + float * 0.008}) translate(-85 -159)`)
+    transform('cape', `translate(85 159) skewX(${swing * 1.5 - lag * 8 + jump * 4}) scale(${0.68 + 0.32 * stand} ${0.69 + 0.31 * stand + breath * 0.012}) translate(-85 -159)`)
     const feet = -28 * (1 - stand)
     transform('leftFoot', `translate(0 ${feet}) rotate(${swing * 7 + lag * 8 + jump * 24} 76 248)`)
     transform('rightFoot', `translate(0 ${feet}) rotate(${-swing * 7 + lag * 7 - jump * 17} 110 249)`)
 
-    const headTilt = lookX * 5 - attention * 2 + float * 0.4 + dip * 4 - jump * 3
-    transform('head', `translate(${84 + lookX * 4} ${157 + lookY * 3 - lift * 5 - attention * 5 + float * 1.3}) rotate(${headTilt}) scale(${1 - Math.abs(lookX) * 0.055} ${1 - Math.abs(lookY) * 0.025}) translate(-84 -153)`)
+    const headTilt = lookX * 5 - attention * 2 + dip * 4 - jump * 3
+    const headY = 157 + lookY * 3 - lift * 5 - attention * 5 + resting * (3 + breath)
+    transform('head', `translate(${84 + lookX * 4} ${headY}) rotate(${headTilt}) scale(${1 - Math.abs(lookX) * 0.055} ${1 - Math.abs(lookY) * 0.025}) translate(-84 -153)`)
     transform('gaze', `translate(${lookX * 4} ${lookY * 2.2})`)
     const shutterBlink = Math.max(0, 1 - Math.abs(elapsed - SHUTTER_MS) / 95)
     transform('lids', `translate(0 ${pose.eyeLine}) scale(1 ${1 - 0.93 * shutterBlink}) translate(0 ${-pose.eyeLine})`)
@@ -108,7 +110,7 @@ export function animateKnight(svg: SVGSVGElement, button: HTMLButtonElement, inp
     const rearQuarter = turns[input.facing] === 'back' && input.facing !== 4
     const cx = (rearQuarter ? 141 : pose.cameraX) + lookX * 5 + lift * 7
     const width = rearQuarter ? 0.51 : pose.cameraWidth
-    const cy = 197 + lookY * 3 - lift * 59 + float - jump * 2
+    const cy = 197 + lookY * 3 - lift * 59 + breath - jump * 2
     const angle = -7 + lookX * 6 + lift * 5 + jump * 6
     const radians = angle * Math.PI / 180
     for (const side of [-1, 1]) {

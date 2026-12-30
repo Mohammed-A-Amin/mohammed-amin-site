@@ -1,26 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 820">
   <!-- Alpha mask in the coordinates of the supplied Dirtmouth frame. -->
   <defs>
-    <radialGradient id="light">
-      <stop stop-color="white"/>
-      <stop offset=".31" stop-color="white" stop-opacity=".98"/>
-      <stop offset=".63" stop-color="white" stop-opacity=".38"/>
-      <stop offset="1" stop-color="white" stop-opacity="0"/>
-    </radialGradient>
     <linearGradient id="foot" x2="0" y2="1">
       <stop stop-color="white" stop-opacity=".76"/>
       <stop offset="1" stop-color="white" stop-opacity=".38"/>
     </linearGradient>
     <filter id="edge" x="-50%" width="200%">
-      <feGaussianBlur stdDeviation="1.6"/>
+      <feGaussianBlur stdDeviation="1.1"/>
     </filter>
   </defs>
-  <g fill="url(#light)">
-    <ellipse cx="407" cy="167" rx="153" ry="165"/>
-    <ellipse cx="218" cy="305" rx="150" ry="146"/>
-  </g>
   <g fill="white" filter="url(#edge)">
-    <path d="M310 130Q315 77 369 80Q433 80 437 155L427 156Q421 99 388 109Q406 126 399 160Q391 200 320 177L319 193L322 197L319 201L320 331L325 337L321 341L323 677L309 677L307 341L303 335L309 329L310 300Q286 346 236 316Q213 297 233 253Q204 252 196 291L186 290Q188 223 248 215Q287 212 309 253Z"/>
+    <path opacity=".75" d="M310 130H320V190L323 195L320 201V331L325 337L321 341L323 677H309L307 341L303 335L309 329Z"/>
+    <g fill="none" stroke="white" stroke-linecap="round">
+      <path stroke-width="9" d="M432 153C429 67 317 63 315 134C314 198 401 198 396 147C393 104 337 112 340 143C342 168 373 167 373 148Q372 133 358 141
+        M191 289C193 201 313 196 314 271C315 339 224 340 226 285C228 243 286 242 285 280C284 306 250 304 250 284Q251 269 265 277"/>
+      <path stroke-width="5" d="M318 119L341 129M329 100L348 122M347 89L356 116M369 85L366 117M392 90L379 121M411 106L391 130M318 140L340 139M322 159L345 149M337 175L351 158M354 182L355 161M371 179L366 160M388 168L372 153M395 148L371 146
+        M312 257L283 265M302 238L279 259M284 224L270 254M260 220L261 253M234 223L250 257M214 234L234 264M311 278L284 278M305 299L281 289M290 315L275 297M268 322L267 298M249 319L257 295M232 307L252 290M226 285L250 284"/>
+    </g>
+    <!-- The glass and caps sit below the two scrolls. Exclude the nearby light motes. -->
+    <path d="M427 148H436L439 158L450 176L448 181H445L441 198L433 204V209H429V204L420 198L417 181H413L411 176L424 158Z"/>
+    <path d="M186 285H197L201 295L213 312L210 317H207L203 334L194 340V345H190V340L180 334L177 317H173L171 312L183 295Z"/>
     <path fill="url(#foot)" d="M309 675H322L330 680L324 689L331 700L325 710L331 722L328 730L335 741L331 747L338 757L335 778H299L302 756L299 751L305 738L303 731L308 720L304 714L309 703L305 698L309 688L302 680Z"/>
   </g>
 </svg>

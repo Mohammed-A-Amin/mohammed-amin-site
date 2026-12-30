@@ -606,12 +606,14 @@ img {
 .knight-rest::before {
   background: url('../assets/dirtmouth/dirtmouth.png') center / contain no-repeat;
   mask: url('../assets/dirtmouth/lamppost.svg') center / contain no-repeat;
+  filter: brightness(1.28) saturate(.7);
 }
 
 .knight-rest::after {
+  /* Center each halo on the glass in the same 690 × 820 frame as the post. */
   background:
-    radial-gradient(circle at 62.5% 23%, #ebfaffad, #aedcff2b 6%, transparent 16%),
-    radial-gradient(circle at 27.7% 39.7%, #edf2ffab, #b2b8ff26 6%, transparent 15%);
+    radial-gradient(ellipse 21% 17.7% at 62.46% 22.93%, #edfbff, #bce9ff87 12%, #8bbfff33 32%, #769cee0c 64%, transparent),
+    radial-gradient(ellipse 19% 16% at 27.83% 39.39%, #f3f7ff, #cedfff80 12%, #98b2ff30 32%, #8799ff0c 64%, transparent);
 }
 
 @media (max-width: 900px) {
@@ -684,11 +686,9 @@ img {
 }
 
 @keyframes lamp-glow {
-  0%, 100% { opacity: .4; }
-  26% { opacity: .74; }
-  33% { opacity: .54; }
-  42% { opacity: .68; }
-  76% { opacity: .32; }
+  0%, 100% { opacity: .85; }
+  35% { opacity: 1; }
+  78% { opacity: .76; }
 }
 
 @keyframes knight-inspect {
